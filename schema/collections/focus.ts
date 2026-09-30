@@ -26,6 +26,7 @@ export const focusCollection: CollectionDef = {
     textField('video_youtube_id'),
     textField('video_title'),
     // visuel -> visuels.id, wired up as an M2O relation in apply.ts.
+    // dossiers -> dossiers (M2M, optional), wired up in applyDossiers.ts.
     textField('author'),
     booleanField('hide_description', false),
     booleanField('hide_author_byline', false),
