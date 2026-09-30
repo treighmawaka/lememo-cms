@@ -39,6 +39,7 @@ export const memosCollection: CollectionDef = {
     textField('image_credit'),
     booleanField('featured', false),
     statusField(),
+    // dossiers -> dossiers (M2M, optional), wired up in applyDossiers.ts.
     sortField(),
     ...trackingFields(),
   ] as FieldDef[],

@@ -225,6 +225,19 @@ export function m2oField(field: string, note?: string): FieldDef {
   return { field, type: 'uuid', meta: { interface: 'select-dropdown-m2o', special: ['m2o'], note } }
 }
 
+// Hidden FK column inside an M2M junction collection -- not shown directly,
+// the parent-side alias field (see m2mField()) is what editors interact with.
+export function junctionFkField(field: string, note?: string): FieldDef {
+  return { field, type: 'uuid', meta: { interface: 'select-dropdown-m2o', special: ['m2o'], hidden: true, note } }
+}
+
+// Virtual (no DB column) M2M list field, e.g. `dossiers` on focus/memos/signals.
+// Actual relation wiring (junction collection + two directus_relations rows)
+// happens where the field is applied, same pattern as m2oField()+createRelation.
+export function m2mField(field: string, note?: string): FieldDef {
+  return { field, type: 'alias', meta: { interface: 'list-m2m', special: ['m2m'], note } }
+}
+
 // File-picker field pointing at directus_files (the R2-backed media library),
 // with an image-specific preview interface.
 export function fileField(field: string, note?: string): FieldDef {

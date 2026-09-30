@@ -14,6 +14,7 @@ export const videoCollection: CollectionDef = {
     textField('duration'),
     textField('thumbnail', { note: 'CDN URL' }),
     { field: 'platform', type: 'string', meta: { interface: 'select-dropdown', options: { choices: [{ text: 'YouTube', value: 'youtube' }, { text: 'Vimeo', value: 'vimeo' }, { text: 'Other', value: 'other' }] } }, schema: { default_value: 'youtube' } },
+    { field: 'orientation', type: 'string', meta: { interface: 'select-dropdown', options: { choices: [{ text: 'Vertical', value: 'vertical' }, { text: 'Horizontal', value: 'horizontal' }] }, note: 'Used by the frontend to pick a vertical or horizontal video layout' }, schema: { default_value: 'horizontal' } },
     textField('video_url', { required: true }),
     ...seoFields(),
     sortField(),
