@@ -13,8 +13,11 @@
  * on the day). Content bulk-imported later keeps its edition midnight.
  * Drafts/review stay empty.
  *
- * Idempotent: refreshes the meta of existing fields, skips items that
- * already have a value.
+ * The field defaults to CURRENT_TIMESTAMP, so new items (Directus editor or
+ * API) get their creation time without anyone filling it in.
+ *
+ * Idempotent: refreshes existing fields, skips items that already have a
+ * value.
  * DRY_RUN=1 prints what would change without writing.
  *
  * Usage:
@@ -36,12 +39,10 @@ export const datePublishedField = {
   meta: {
     interface: 'datetime',
     width: 'half',
-    note: 'When the item goes public on the site, RSS and sitemaps. A future time schedules it. Memos/signals join the next 1 AM newsletter after this time.',
-    conditions: [
-      { name: 'Required once published', rule: { _and: [{ status: { _eq: 'published' } }] }, required: true },
-    ],
+    note: 'When the item goes public on the site, RSS and sitemaps. Filled with the creation time automatically; set a future time to schedule, or set it to now when publishing an older draft. Memos/signals join the next 1 AM newsletter after this time.',
+    conditions: null,
   },
-  schema: { is_nullable: true },
+  schema: { is_nullable: true, default_value: 'CURRENT_TIMESTAMP' },
 }
 
 function torontoMidnight(isoDate: string): Date {
@@ -56,6 +57,9 @@ function torontoMidnight(isoDate: string): Date {
 function wentLiveAt(date: string, dateCreated: string | null): string {
   const midnight = torontoMidnight(date)
   const created = dateCreated ? new Date(dateCreated) : null
+  // Items published since the switch to date_published went live at creation,
+  // even when dated for a later edition: never backfill a future time.
+  if (created && midnight > new Date()) return created.toISOString()
   const sameDay = created && created > midnight && created.getTime() - midnight.getTime() < 24 * 3600 * 1000
   return (sameDay ? created : midnight).toISOString()
 }
@@ -68,8 +72,8 @@ async function ensureField(client: AnyClient, collection: string) {
       console.log(`  would update meta: ${collection}.date_published`)
       return
     }
-    await client.request(updateField(collection, 'date_published', { meta: datePublishedField.meta }))
-    console.log(`  meta updated: ${collection}.date_published`)
+    await client.request(updateField(collection, 'date_published', { meta: datePublishedField.meta, schema: datePublishedField.schema }))
+    console.log(`  field updated: ${collection}.date_published`)
     return
   }
   if (DRY_RUN) {
