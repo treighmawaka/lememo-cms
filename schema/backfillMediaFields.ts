@@ -21,13 +21,13 @@ const CDN_ORIGIN = 'https://cdn.lememo.news'
 // [collection, legacy text field, new file field]
 const TARGETS: [string, string, string][] = [
   ['video', 'thumbnail', 'thumbnail_file'],
-  ['visuels', 'image', 'image_file'],
+  ['carousels', 'image', 'image_file'],
   ['signal', 'image', 'image_file'],
   ['focus', 'image', 'image_file'],
   ['focus', 'author_thumbnail', 'author_thumbnail_file'],
   ['chronologie', 'image', 'image_file'],
   ['video', 'seo_og_image', 'seo_og_image_file'],
-  ['visuels', 'seo_og_image', 'seo_og_image_file'],
+  ['carousels', 'seo_og_image', 'seo_og_image_file'],
   ['memo', 'seo_og_image', 'seo_og_image_file'],
   ['signal', 'seo_og_image', 'seo_og_image_file'],
   ['focus', 'seo_og_image', 'seo_og_image_file'],

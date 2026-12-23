@@ -2,6 +2,32 @@ version: 1
 directus: 12.1.1
 vendor: postgres
 collections:
+  - collection: carousels
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      autosave_revision_interval: null
+      collapse: open
+      collection: carousels
+      color: null
+      display_template: '{{title}} {{image_file}}'
+      group: null
+      hidden: false
+      icon: view_carousel
+      item_duplication_fields: null
+      note: Image carousels, optionally tied to a Focus piece.
+      preview_url: null
+      singleton: false
+      sort: 9
+      sort_field: sort
+      status: active
+      translations: null
+      unarchive_value: null
+      versioning: false
+    schema:
+      name: carousels
   - collection: chronologie
     meta:
       accountability: all
@@ -20,7 +46,7 @@ collections:
       note: Country/topic timelines -- two levels of nested groups.
       preview_url: null
       singleton: false
-      sort: 4
+      sort: 6
       sort_field: sort
       status: active
       translations: null
@@ -28,6 +54,62 @@ collections:
       versioning: false
     schema:
       name: chronologie
+  - collection: chronology_events
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      autosave_revision_interval: null
+      collapse: open
+      collection: chronology_events
+      color: null
+      display_template: null
+      group: null
+      hidden: false
+      icon: event
+      item_duplication_fields: null
+      note: >-
+        Individual chronology timeline events -- flat, queryable, grouped by
+        event_group at render time.
+      preview_url: null
+      singleton: false
+      sort: null
+      sort_field: sort
+      status: active
+      translations: null
+      unarchive_value: null
+      versioning: false
+    schema:
+      name: chronology_events
+  - collection: dossiers
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      autosave_revision_interval: null
+      collapse: open
+      collection: dossiers
+      color: null
+      display_template: null
+      group: null
+      hidden: false
+      icon: folder_special
+      item_duplication_fields: null
+      note: >-
+        Editorial groupings of focus/memo/signal items -- homepage "Dossiers"
+        section + topic landing page.
+      preview_url: null
+      singleton: false
+      sort: null
+      sort_field: null
+      status: active
+      translations: null
+      unarchive_value: null
+      versioning: false
+    schema:
+      name: dossiers
   - collection: focus
     meta:
       accountability: all
@@ -46,7 +128,7 @@ collections:
       note: Long-form editorial pieces.
       preview_url: null
       singleton: false
-      sort: 3
+      sort: 2
       sort_field: sort
       status: active
       translations: null
@@ -54,6 +136,32 @@ collections:
       versioning: false
     schema:
       name: focus
+  - collection: focus_dossiers
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      autosave_revision_interval: null
+      collapse: open
+      collection: focus_dossiers
+      color: null
+      display_template: null
+      group: null
+      hidden: true
+      icon: import_export
+      item_duplication_fields: null
+      note: 'Junction: focus <-> dossiers'
+      preview_url: null
+      singleton: false
+      sort: null
+      sort_field: null
+      status: active
+      translations: null
+      unarchive_value: null
+      versioning: false
+    schema:
+      name: focus_dossiers
   - collection: memo
     meta:
       accountability: all
@@ -74,7 +182,7 @@ collections:
         read-only historical reference, not deleted.
       preview_url: null
       singleton: false
-      sort: 1
+      sort: 4
       sort_field: sort
       status: active
       translations: null
@@ -93,8 +201,8 @@ collections:
       collection: memo_digests
       color: null
       display_template: null
-      group: null
-      hidden: false
+      group: memos
+      hidden: true
       icon: calendar_today
       item_duplication_fields: null
       note: >-
@@ -102,7 +210,7 @@ collections:
         only.
       preview_url: null
       singleton: false
-      sort: null
+      sort: 1
       sort_field: sort
       status: active
       translations: null
@@ -120,7 +228,7 @@ collections:
       collapse: open
       collection: memos
       color: null
-      display_template: null
+      display_template: ' {{thumbnail_file}} {{title}}'
       group: null
       hidden: false
       icon: article
@@ -130,7 +238,7 @@ collections:
         digest at render time.
       preview_url: null
       singleton: false
-      sort: null
+      sort: 1
       sort_field: sort
       status: active
       translations: null
@@ -138,6 +246,32 @@ collections:
       versioning: false
     schema:
       name: memos
+  - collection: memos_dossiers
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      autosave_revision_interval: null
+      collapse: open
+      collection: memos_dossiers
+      color: null
+      display_template: null
+      group: null
+      hidden: true
+      icon: import_export
+      item_duplication_fields: null
+      note: 'Junction: memos <-> dossiers'
+      preview_url: null
+      singleton: false
+      sort: null
+      sort_field: null
+      status: active
+      translations: null
+      unarchive_value: null
+      versioning: false
+    schema:
+      name: memos_dossiers
   - collection: pages
     meta:
       accountability: all
@@ -156,7 +290,7 @@ collections:
       note: Static informational pages (e.g. "about").
       preview_url: null
       singleton: false
-      sort: 5
+      sort: 7
       sort_field: sort
       status: active
       translations: null
@@ -184,7 +318,7 @@ collections:
         read-only historical reference, not deleted.
       preview_url: null
       singleton: false
-      sort: 2
+      sort: 5
       sort_field: sort
       status: active
       translations: null
@@ -203,8 +337,8 @@ collections:
       collection: signal_digests
       color: null
       display_template: null
-      group: null
-      hidden: false
+      group: signals
+      hidden: true
       icon: calendar_today
       item_duplication_fields: null
       note: >-
@@ -212,7 +346,7 @@ collections:
         only.
       preview_url: null
       singleton: false
-      sort: null
+      sort: 1
       sort_field: sort
       status: active
       translations: null
@@ -230,7 +364,7 @@ collections:
       collapse: open
       collection: signals
       color: null
-      display_template: null
+      display_template: '{{title}} {{thumbnail_file}}'
       group: null
       hidden: false
       icon: bolt
@@ -240,7 +374,7 @@ collections:
         digest at render time.
       preview_url: null
       singleton: false
-      sort: null
+      sort: 3
       sort_field: sort
       status: active
       translations: null
@@ -248,6 +382,32 @@ collections:
       versioning: false
     schema:
       name: signals
+  - collection: signals_dossiers
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      autosave_revision_interval: null
+      collapse: open
+      collection: signals_dossiers
+      color: null
+      display_template: null
+      group: null
+      hidden: true
+      icon: import_export
+      item_duplication_fields: null
+      note: 'Junction: signals <-> dossiers'
+      preview_url: null
+      singleton: false
+      sort: null
+      sort_field: null
+      status: active
+      translations: null
+      unarchive_value: null
+      versioning: false
+    schema:
+      name: signals_dossiers
   - collection: video
     meta:
       accountability: all
@@ -258,7 +418,7 @@ collections:
       collapse: open
       collection: video
       color: null
-      display_template: '{{title}}'
+      display_template: '{{title}} {{thumbnail_file}}'
       group: null
       hidden: false
       icon: movie
@@ -266,7 +426,7 @@ collections:
       note: Standalone video entries (YouTube/Vimeo/other).
       preview_url: null
       singleton: false
-      sort: 6
+      sort: 8
       sort_field: sort
       status: active
       translations: null
@@ -284,15 +444,17 @@ collections:
       collapse: open
       collection: visuels
       color: null
-      display_template: '{{title}}'
+      display_template: '{{title}} {{image_file}}'
       group: null
-      hidden: false
+      hidden: true
       icon: photo_library
       item_duplication_fields: null
-      note: Photo sets, optionally tied to a Focus piece.
+      note: >-
+        Deprecated: replaced by carousels. Kept until the site reads carousels
+        in production.
       preview_url: null
       singleton: false
-      sort: 7
+      sort: 9
       sort_field: sort
       status: active
       translations: null
@@ -301,6 +463,1051 @@ collections:
     schema:
       name: visuels
 fields:
+  - collection: carousels
+    field: id
+    type: uuid
+    meta:
+      collection: carousels
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      searchable: true
+      sort: 1
+      special:
+        - uuid
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: id
+      table: carousels
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: true
+      is_indexed: false
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: carousels
+    field: user_created
+    type: uuid
+    meta:
+      collection: carousels
+      conditions: null
+      display: user
+      display_options: null
+      field: user_created
+      group: null
+      hidden: true
+      interface: select-dropdown-m2o
+      note: null
+      options:
+        template: '{{avatar}} {{first_name}} {{last_name}}'
+      readonly: true
+      required: false
+      searchable: true
+      sort: 3
+      special:
+        - user-created
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: user_created
+      table: carousels
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: carousels
+    field: date_created
+    type: timestamp
+    meta:
+      collection: carousels
+      conditions: null
+      display: null
+      display_options: null
+      field: date_created
+      group: null
+      hidden: true
+      interface: datetime
+      note: null
+      options: null
+      readonly: true
+      required: false
+      searchable: true
+      sort: 4
+      special:
+        - date-created
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: date_created
+      table: carousels
+      data_type: timestamp with time zone
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: carousels
+    field: sort
+    type: integer
+    meta:
+      collection: carousels
+      conditions: null
+      display: null
+      display_options: null
+      field: sort
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 2
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: sort
+      table: carousels
+      data_type: integer
+      default_value: null
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: carousels
+    field: user_updated
+    type: uuid
+    meta:
+      collection: carousels
+      conditions: null
+      display: user
+      display_options: null
+      field: user_updated
+      group: null
+      hidden: true
+      interface: select-dropdown-m2o
+      note: null
+      options:
+        template: '{{avatar}} {{first_name}} {{last_name}}'
+      readonly: true
+      required: false
+      searchable: true
+      sort: 5
+      special:
+        - user-updated
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: user_updated
+      table: carousels
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: carousels
+    field: date_updated
+    type: timestamp
+    meta:
+      collection: carousels
+      conditions: null
+      display: null
+      display_options: null
+      field: date_updated
+      group: null
+      hidden: true
+      interface: datetime
+      note: null
+      options: null
+      readonly: true
+      required: false
+      searchable: true
+      sort: 6
+      special:
+        - date-updated
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: date_updated
+      table: carousels
+      data_type: timestamp with time zone
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: carousels
+    field: date_published
+    type: timestamp
+    meta:
+      collection: carousels
+      conditions: null
+      display: null
+      display_options: null
+      field: date_published
+      group: null
+      hidden: false
+      interface: datetime
+      note: >-
+        When the item goes public on the site, RSS and sitemaps. Filled with the
+        creation time automatically; set a future time to schedule, or set it to
+        now when publishing an older draft. Memos/signals join the next 1 AM
+        newsletter after this time.
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 12
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: date_published
+      table: carousels
+      data_type: timestamp with time zone
+      default_value: CURRENT_TIMESTAMP
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: carousels
+    field: meta_tabs
+    type: alias
+    meta:
+      collection: carousels
+      conditions: null
+      display: null
+      display_options: null
+      field: meta_tabs
+      group: null
+      hidden: false
+      interface: group-tabs
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 7
+      special:
+        - alias
+        - no-data
+        - group
+      translations:
+        - language: en-US
+          translation: Tabs
+      validation: null
+      validation_message: null
+      width: full
+  - collection: carousels
+    field: meta_seo
+    type: alias
+    meta:
+      collection: carousels
+      conditions: null
+      display: null
+      display_options: null
+      field: meta_seo
+      group: meta_tabs
+      hidden: false
+      interface: group-raw
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 2
+      special:
+        - alias
+        - no-data
+        - group
+      translations:
+        - language: en-US
+          translation: SEO
+      validation: null
+      validation_message: null
+      width: full
+  - collection: carousels
+    field: meta_content
+    type: alias
+    meta:
+      collection: carousels
+      conditions: null
+      display: null
+      display_options: null
+      field: meta_content
+      group: meta_tabs
+      hidden: false
+      interface: group-raw
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 1
+      special:
+        - alias
+        - no-data
+        - group
+      translations:
+        - language: en-US
+          translation: Content
+      validation: null
+      validation_message: null
+      width: full
+  - collection: carousels
+    field: slug
+    type: string
+    meta:
+      collection: carousels
+      conditions: null
+      display: null
+      display_options: null
+      field: slug
+      group: meta_content
+      hidden: false
+      interface: extension-wpslug
+      note: Stable natural key from the original filename
+      options:
+        template: '{{title}}'
+        update:
+          - create
+      readonly: false
+      required: true
+      searchable: true
+      sort: 4
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: slug
+      table: carousels
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: true
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: carousels
+    field: title
+    type: string
+    meta:
+      collection: carousels
+      conditions: null
+      display: null
+      display_options: null
+      field: title
+      group: meta_content
+      hidden: false
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: true
+      searchable: true
+      sort: 3
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: title
+      table: carousels
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: carousels
+    field: description
+    type: text
+    meta:
+      collection: carousels
+      conditions: null
+      display: null
+      display_options: null
+      field: description
+      group: meta_content
+      hidden: false
+      interface: input-multiline
+      note: null
+      options: null
+      readonly: false
+      required: true
+      searchable: true
+      sort: 5
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: description
+      table: carousels
+      data_type: text
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: carousels
+    field: date
+    type: date
+    meta:
+      collection: carousels
+      conditions: null
+      display: null
+      display_options: null
+      field: date
+      group: meta_content
+      hidden: false
+      interface: datetime
+      note: null
+      options: null
+      readonly: false
+      required: true
+      searchable: true
+      sort: 2
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: date
+      table: carousels
+      data_type: date
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: carousels
+    field: status
+    type: string
+    meta:
+      collection: carousels
+      conditions: null
+      display: labels
+      display_options: null
+      field: status
+      group: meta_content
+      hidden: false
+      interface: select-dropdown
+      note: null
+      options:
+        choices:
+          - text: draft
+            value: draft
+          - text: review
+            value: review
+          - text: published
+            value: published
+      readonly: false
+      required: false
+      searchable: true
+      sort: 1
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: status
+      table: carousels
+      data_type: character varying
+      default_value: draft
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: carousels
+    field: image
+    type: string
+    meta:
+      collection: carousels
+      conditions: null
+      display: null
+      display_options: null
+      field: image
+      group: meta_content
+      hidden: true
+      interface: input
+      note: Legacy value, superseded by "image_file"
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 6
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: image
+      table: carousels
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: carousels
+    field: image_alt
+    type: string
+    meta:
+      collection: carousels
+      conditions: null
+      display: null
+      display_options: null
+      field: image_alt
+      group: meta_content
+      hidden: false
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 8
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: image_alt
+      table: carousels
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: carousels
+    field: items
+    type: json
+    meta:
+      collection: carousels
+      conditions: null
+      display: null
+      display_options: null
+      field: items
+      group: meta_content
+      hidden: false
+      interface: inline-repeater-interface
+      note: Photo set items
+      options:
+        fields:
+          - field: image
+            meta:
+              interface: input
+            name: image
+            type: string
+          - field: image_alt
+            meta:
+              interface: input
+            name: image_alt
+            type: string
+      readonly: false
+      required: false
+      searchable: true
+      sort: 9
+      special:
+        - cast-json
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: items
+      table: carousels
+      data_type: json
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: carousels
+    field: related_link_title
+    type: string
+    meta:
+      collection: carousels
+      conditions: null
+      display: null
+      display_options: null
+      field: related_link_title
+      group: meta_content
+      hidden: false
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 11
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: related_link_title
+      table: carousels
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: carousels
+    field: related_link
+    type: uuid
+    meta:
+      collection: carousels
+      conditions: null
+      display: null
+      display_options: null
+      field: related_link
+      group: meta_content
+      hidden: false
+      interface: select-dropdown-m2o
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 10
+      special:
+        - m2o
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: related_link
+      table: carousels
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: focus
+      foreign_key_column: id
+  - collection: carousels
+    field: image_file
+    type: uuid
+    meta:
+      collection: carousels
+      conditions: null
+      display: image
+      display_options: null
+      field: image_file
+      group: meta_content
+      hidden: false
+      interface: file-image
+      note: Replaces legacy text field "image"
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 7
+      special:
+        - file
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: image_file
+      table: carousels
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: directus_files
+      foreign_key_column: id
+  - collection: carousels
+    field: seo
+    type: json
+    meta:
+      collection: carousels
+      conditions: null
+      display: seo-display
+      display_options: null
+      field: seo
+      group: meta_seo
+      hidden: false
+      interface: seo-interface
+      note: >-
+        Managed by the SEO plugin. Legacy seo_* fields below are hidden, kept
+        for reference.
+      options:
+        showOgImage: true
+        showSearchControls: true
+        titleTemplate: '{{title}}'
+      readonly: false
+      required: false
+      searchable: true
+      sort: 1
+      special:
+        - cast-json
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: seo
+      table: carousels
+      data_type: json
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: carousels
+    field: seo_title
+    type: string
+    meta:
+      collection: carousels
+      conditions: null
+      display: null
+      display_options: null
+      field: seo_title
+      group: seo
+      hidden: false
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 1
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: seo_title
+      table: carousels
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: carousels
+    field: seo_description
+    type: text
+    meta:
+      collection: carousels
+      conditions: null
+      display: null
+      display_options: null
+      field: seo_description
+      group: seo
+      hidden: false
+      interface: input-multiline
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 2
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: seo_description
+      table: carousels
+      data_type: text
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: carousels
+    field: seo_og_image
+    type: string
+    meta:
+      collection: carousels
+      conditions: null
+      display: null
+      display_options: null
+      field: seo_og_image
+      group: seo
+      hidden: false
+      interface: input
+      note: CDN URL
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 3
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: seo_og_image
+      table: carousels
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: carousels
+    field: seo_noindex
+    type: boolean
+    meta:
+      collection: carousels
+      conditions: null
+      display: null
+      display_options: null
+      field: seo_noindex
+      group: seo
+      hidden: false
+      interface: boolean
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 4
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: seo_noindex
+      table: carousels
+      data_type: boolean
+      default_value: false
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
   - collection: chronologie
     field: id
     type: uuid
@@ -842,9 +2049,9 @@ fields:
       display_options: null
       field: items
       group: null
-      hidden: false
+      hidden: true
       interface: inline-repeater-interface
-      note: Event groups
+      note: Legacy nested shape -- read-only, superseded by chronology_events
       options:
         fields:
           - field: event_group
@@ -1495,6 +2702,1566 @@ fields:
       has_auto_increment: false
       foreign_key_table: null
       foreign_key_column: null
+  - collection: chronology_events
+    field: id
+    type: uuid
+    meta:
+      collection: chronology_events
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      searchable: true
+      sort: 1
+      special:
+        - uuid
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: id
+      table: chronology_events
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: true
+      is_indexed: false
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: chronology_events
+    field: chronologie
+    type: uuid
+    meta:
+      collection: chronology_events
+      conditions: null
+      display: null
+      display_options: null
+      field: chronologie
+      group: meta_content
+      hidden: false
+      interface: select-dropdown-m2o
+      note: The chronology page this event belongs to
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 3
+      special:
+        - m2o
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: chronologie
+      table: chronology_events
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: chronologie
+      foreign_key_column: id
+  - collection: chronology_events
+    field: event_group
+    type: string
+    meta:
+      collection: chronology_events
+      conditions: null
+      display: null
+      display_options: null
+      field: event_group
+      group: meta_content
+      hidden: false
+      interface: input
+      note: e.g. a year or era label -- grouping key, not a relation
+      options: null
+      readonly: false
+      required: true
+      searchable: true
+      sort: 1
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: event_group
+      table: chronology_events
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: chronology_events
+    field: event
+    type: string
+    meta:
+      collection: chronology_events
+      conditions: null
+      display: null
+      display_options: null
+      field: event
+      group: meta_content
+      hidden: false
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: true
+      searchable: true
+      sort: 2
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: event
+      table: chronology_events
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: chronology_events
+    field: note
+    type: text
+    meta:
+      collection: chronology_events
+      conditions: null
+      display: null
+      display_options: null
+      field: note
+      group: meta_content
+      hidden: false
+      interface: input-multiline
+      note: null
+      options: null
+      readonly: false
+      required: true
+      searchable: true
+      sort: 9
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: note
+      table: chronology_events
+      data_type: text
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: chronology_events
+    field: category
+    type: string
+    meta:
+      collection: chronology_events
+      conditions: null
+      display: null
+      display_options: null
+      field: category
+      group: meta_content
+      hidden: false
+      interface: select-dropdown
+      note: null
+      options:
+        choices:
+          - text: Politique
+            value: Politique
+          - text: Conflits
+            value: Conflits
+          - text: Infrastructure
+            value: Infrastructure
+          - text: Économie
+            value: Économie
+          - text: Éducation
+            value: Éducation
+          - text: Diplomatie
+            value: Diplomatie
+          - text: Culture & Sport
+            value: Culture & Sport
+      readonly: false
+      required: false
+      searchable: true
+      sort: 4
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: category
+      table: chronology_events
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: chronology_events
+    field: presidency
+    type: string
+    meta:
+      collection: chronology_events
+      conditions: null
+      display: null
+      display_options: null
+      field: presidency
+      group: meta_content
+      hidden: false
+      interface: select-dropdown
+      note: null
+      options:
+        choices:
+          - text: Kasa-Vubu
+            value: Kasa-Vubu
+          - text: Mobutu
+            value: Mobutu
+          - text: Laurent-Désiré Kabila
+            value: Laurent-Désiré Kabila
+          - text: Joseph Kabila
+            value: Joseph Kabila
+          - text: Félix Tshisekedi
+            value: Félix Tshisekedi
+      readonly: false
+      required: false
+      searchable: true
+      sort: 6
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: presidency
+      table: chronology_events
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: chronology_events
+    field: importance
+    type: string
+    meta:
+      collection: chronology_events
+      conditions: null
+      display: null
+      display_options: null
+      field: importance
+      group: meta_content
+      hidden: false
+      interface: select-dropdown
+      note: null
+      options:
+        choices:
+          - text: low
+            value: low
+          - text: medium
+            value: medium
+          - text: high
+            value: high
+      readonly: false
+      required: false
+      searchable: true
+      sort: 5
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: importance
+      table: chronology_events
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: chronology_events
+    field: show
+    type: boolean
+    meta:
+      collection: chronology_events
+      conditions: null
+      display: null
+      display_options: null
+      field: show
+      group: meta_content
+      hidden: false
+      interface: boolean
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 7
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: show
+      table: chronology_events
+      data_type: boolean
+      default_value: true
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: chronology_events
+    field: location
+    type: string
+    meta:
+      collection: chronology_events
+      conditions: null
+      display: null
+      display_options: null
+      field: location
+      group: meta_content
+      hidden: false
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 8
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: location
+      table: chronology_events
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: chronology_events
+    field: tags
+    type: json
+    meta:
+      collection: chronology_events
+      conditions: null
+      display: null
+      display_options: null
+      field: tags
+      group: meta_content
+      hidden: false
+      interface: tags
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 10
+      special:
+        - cast-json
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: tags
+      table: chronology_events
+      data_type: json
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: chronology_events
+    field: images
+    type: json
+    meta:
+      collection: chronology_events
+      conditions: null
+      display: null
+      display_options: null
+      field: images
+      group: meta_content
+      hidden: false
+      interface: list
+      note: Event images
+      options:
+        fields:
+          - field: src
+            meta:
+              interface: input
+            name: src
+            type: string
+          - field: alt
+            meta:
+              interface: input
+            name: alt
+            type: string
+          - field: credit
+            meta:
+              interface: input
+            name: credit
+            type: string
+      readonly: false
+      required: false
+      searchable: true
+      sort: 11
+      special:
+        - cast-json
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: images
+      table: chronology_events
+      data_type: json
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: chronology_events
+    field: videos
+    type: json
+    meta:
+      collection: chronology_events
+      conditions: null
+      display: null
+      display_options: null
+      field: videos
+      group: meta_content
+      hidden: false
+      interface: list
+      note: Event videos
+      options:
+        fields:
+          - field: url
+            meta:
+              interface: input
+            name: url
+            type: string
+          - field: title
+            meta:
+              interface: input
+            name: title
+            type: string
+      readonly: false
+      required: false
+      searchable: true
+      sort: 12
+      special:
+        - cast-json
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: videos
+      table: chronology_events
+      data_type: json
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: chronology_events
+    field: sort
+    type: integer
+    meta:
+      collection: chronology_events
+      conditions: null
+      display: null
+      display_options: null
+      field: sort
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 2
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: sort
+      table: chronology_events
+      data_type: integer
+      default_value: null
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: chronology_events
+    field: user_created
+    type: uuid
+    meta:
+      collection: chronology_events
+      conditions: null
+      display: user
+      display_options: null
+      field: user_created
+      group: null
+      hidden: true
+      interface: select-dropdown-m2o
+      note: null
+      options:
+        template: '{{avatar}} {{first_name}} {{last_name}}'
+      readonly: true
+      required: false
+      searchable: true
+      sort: 3
+      special:
+        - user-created
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: user_created
+      table: chronology_events
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: chronology_events
+    field: date_created
+    type: timestamp
+    meta:
+      collection: chronology_events
+      conditions: null
+      display: null
+      display_options: null
+      field: date_created
+      group: null
+      hidden: true
+      interface: datetime
+      note: null
+      options: null
+      readonly: true
+      required: false
+      searchable: true
+      sort: 4
+      special:
+        - date-created
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: date_created
+      table: chronology_events
+      data_type: timestamp with time zone
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: chronology_events
+    field: user_updated
+    type: uuid
+    meta:
+      collection: chronology_events
+      conditions: null
+      display: user
+      display_options: null
+      field: user_updated
+      group: null
+      hidden: true
+      interface: select-dropdown-m2o
+      note: null
+      options:
+        template: '{{avatar}} {{first_name}} {{last_name}}'
+      readonly: true
+      required: false
+      searchable: true
+      sort: 5
+      special:
+        - user-updated
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: user_updated
+      table: chronology_events
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: chronology_events
+    field: date_updated
+    type: timestamp
+    meta:
+      collection: chronology_events
+      conditions: null
+      display: null
+      display_options: null
+      field: date_updated
+      group: null
+      hidden: true
+      interface: datetime
+      note: null
+      options: null
+      readonly: true
+      required: false
+      searchable: true
+      sort: 6
+      special:
+        - date-updated
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: date_updated
+      table: chronology_events
+      data_type: timestamp with time zone
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: chronology_events
+    field: meta_tabs
+    type: alias
+    meta:
+      collection: chronology_events
+      conditions: null
+      display: null
+      display_options: null
+      field: meta_tabs
+      group: null
+      hidden: false
+      interface: group-tabs
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 7
+      special:
+        - alias
+        - no-data
+        - group
+      translations:
+        - language: en-US
+          translation: Tabs
+      validation: null
+      validation_message: null
+      width: full
+  - collection: chronology_events
+    field: meta_content
+    type: alias
+    meta:
+      collection: chronology_events
+      conditions: null
+      display: null
+      display_options: null
+      field: meta_content
+      group: meta_tabs
+      hidden: false
+      interface: group-raw
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 1
+      special:
+        - alias
+        - no-data
+        - group
+      translations:
+        - language: en-US
+          translation: Content
+      validation: null
+      validation_message: null
+      width: full
+  - collection: dossiers
+    field: id
+    type: uuid
+    meta:
+      collection: dossiers
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      searchable: true
+      sort: 1
+      special:
+        - uuid
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: dossiers
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: true
+      is_indexed: false
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: dossiers
+    field: slug
+    type: string
+    meta:
+      collection: dossiers
+      conditions: null
+      display: null
+      display_options: null
+      field: slug
+      group: null
+      hidden: false
+      interface: input
+      note: Stable natural key from the original filename
+      options: null
+      readonly: false
+      required: true
+      searchable: true
+      sort: 2
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: slug
+      table: dossiers
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: true
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: dossiers
+    field: title
+    type: string
+    meta:
+      collection: dossiers
+      conditions: null
+      display: null
+      display_options: null
+      field: title
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: true
+      searchable: true
+      sort: 3
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: title
+      table: dossiers
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: dossiers
+    field: description
+    type: text
+    meta:
+      collection: dossiers
+      conditions: null
+      display: null
+      display_options: null
+      field: description
+      group: null
+      hidden: false
+      interface: input-multiline
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 4
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: description
+      table: dossiers
+      data_type: text
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: dossiers
+    field: cover_image
+    type: uuid
+    meta:
+      collection: dossiers
+      conditions: null
+      display: null
+      display_options: null
+      field: cover_image
+      group: null
+      hidden: false
+      interface: file-image
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 5
+      special:
+        - file
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: cover_image
+      table: dossiers
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: directus_files
+      foreign_key_column: id
+  - collection: dossiers
+    field: status
+    type: string
+    meta:
+      collection: dossiers
+      conditions: null
+      display: labels
+      display_options: null
+      field: status
+      group: null
+      hidden: false
+      interface: select-dropdown
+      note: null
+      options:
+        choices:
+          - text: draft
+            value: draft
+          - text: review
+            value: review
+          - text: published
+            value: published
+      readonly: false
+      required: false
+      searchable: true
+      sort: 6
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: status
+      table: dossiers
+      data_type: character varying
+      default_value: draft
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: dossiers
+    field: seo
+    type: alias
+    meta:
+      collection: dossiers
+      conditions: null
+      display: null
+      display_options: null
+      field: seo
+      group: null
+      hidden: false
+      interface: group-detail
+      note: null
+      options:
+        title: SEO
+      readonly: false
+      required: false
+      searchable: true
+      sort: 7
+      special:
+        - alias
+        - no-data
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+  - collection: dossiers
+    field: seo_title
+    type: string
+    meta:
+      collection: dossiers
+      conditions: null
+      display: null
+      display_options: null
+      field: seo_title
+      group: seo
+      hidden: false
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 1
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: seo_title
+      table: dossiers
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: dossiers
+    field: seo_description
+    type: text
+    meta:
+      collection: dossiers
+      conditions: null
+      display: null
+      display_options: null
+      field: seo_description
+      group: seo
+      hidden: false
+      interface: input-multiline
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 2
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: seo_description
+      table: dossiers
+      data_type: text
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: dossiers
+    field: seo_og_image
+    type: string
+    meta:
+      collection: dossiers
+      conditions: null
+      display: null
+      display_options: null
+      field: seo_og_image
+      group: seo
+      hidden: false
+      interface: input
+      note: CDN URL
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 3
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: seo_og_image
+      table: dossiers
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: dossiers
+    field: seo_noindex
+    type: boolean
+    meta:
+      collection: dossiers
+      conditions: null
+      display: null
+      display_options: null
+      field: seo_noindex
+      group: seo
+      hidden: false
+      interface: boolean
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 4
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: seo_noindex
+      table: dossiers
+      data_type: boolean
+      default_value: false
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: dossiers
+    field: sort
+    type: integer
+    meta:
+      collection: dossiers
+      conditions: null
+      display: null
+      display_options: null
+      field: sort
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 8
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: sort
+      table: dossiers
+      data_type: integer
+      default_value: null
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: dossiers
+    field: user_created
+    type: uuid
+    meta:
+      collection: dossiers
+      conditions: null
+      display: user
+      display_options: null
+      field: user_created
+      group: null
+      hidden: true
+      interface: select-dropdown-m2o
+      note: null
+      options:
+        template: '{{avatar}} {{first_name}} {{last_name}}'
+      readonly: true
+      required: false
+      searchable: true
+      sort: 9
+      special:
+        - user-created
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: user_created
+      table: dossiers
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: dossiers
+    field: date_created
+    type: timestamp
+    meta:
+      collection: dossiers
+      conditions: null
+      display: null
+      display_options: null
+      field: date_created
+      group: null
+      hidden: true
+      interface: datetime
+      note: null
+      options: null
+      readonly: true
+      required: false
+      searchable: true
+      sort: 10
+      special:
+        - date-created
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: date_created
+      table: dossiers
+      data_type: timestamp with time zone
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: dossiers
+    field: user_updated
+    type: uuid
+    meta:
+      collection: dossiers
+      conditions: null
+      display: user
+      display_options: null
+      field: user_updated
+      group: null
+      hidden: true
+      interface: select-dropdown-m2o
+      note: null
+      options:
+        template: '{{avatar}} {{first_name}} {{last_name}}'
+      readonly: true
+      required: false
+      searchable: true
+      sort: 11
+      special:
+        - user-updated
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: user_updated
+      table: dossiers
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: dossiers
+    field: date_updated
+    type: timestamp
+    meta:
+      collection: dossiers
+      conditions: null
+      display: null
+      display_options: null
+      field: date_updated
+      group: null
+      hidden: true
+      interface: datetime
+      note: null
+      options: null
+      readonly: true
+      required: false
+      searchable: true
+      sort: 12
+      special:
+        - date-updated
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: date_updated
+      table: dossiers
+      data_type: timestamp with time zone
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: dossiers
+    field: focus_items
+    type: alias
+    meta:
+      collection: dossiers
+      conditions: null
+      display: null
+      display_options: null
+      field: focus_items
+      group: null
+      hidden: false
+      interface: list-m2m
+      note: focus items in this dossier
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 13
+      special:
+        - m2m
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+  - collection: dossiers
+    field: memo_items
+    type: alias
+    meta:
+      collection: dossiers
+      conditions: null
+      display: null
+      display_options: null
+      field: memo_items
+      group: null
+      hidden: false
+      interface: list-m2m
+      note: memos items in this dossier
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 14
+      special:
+        - m2m
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+  - collection: dossiers
+    field: signal_items
+    type: alias
+    meta:
+      collection: dossiers
+      conditions: null
+      display: null
+      display_options: null
+      field: signal_items
+      group: null
+      hidden: false
+      interface: list-m2m
+      note: signals items in this dossier
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 15
+      special:
+        - m2m
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
   - collection: focus
     field: id
     type: uuid
@@ -1810,7 +4577,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 8
+      sort: 7
       special: null
       translations: null
       validation: null
@@ -1850,7 +4617,7 @@ fields:
       readonly: false
       required: true
       searchable: true
-      sort: 10
+      sort: 9
       special: null
       translations: null
       validation: null
@@ -1890,7 +4657,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 11
+      sort: 10
       special: null
       translations: null
       validation: null
@@ -1930,7 +4697,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 9
+      sort: 8
       special: null
       translations: null
       validation: null
@@ -1970,7 +4737,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 13
+      sort: 11
       special: null
       translations: null
       validation: null
@@ -1995,7 +4762,7 @@ fields:
       foreign_key_column: null
   - collection: focus
     field: image_alt
-    type: string
+    type: text
     meta:
       collection: focus
       conditions: null
@@ -2010,7 +4777,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 15
+      sort: 14
       special: null
       translations: null
       validation: null
@@ -2019,9 +4786,9 @@ fields:
     schema:
       name: image_alt
       table: focus
-      data_type: character varying
+      data_type: text
       default_value: null
-      max_length: 255
+      max_length: null
       numeric_precision: null
       numeric_scale: null
       is_nullable: true
@@ -2050,7 +4817,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 16
+      sort: 15
       special: null
       translations: null
       validation: null
@@ -2090,7 +4857,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 20
+      sort: 18
       special: null
       translations: null
       validation: null
@@ -2122,7 +4889,7 @@ fields:
       display: null
       display_options: null
       field: video_youtube_id
-      group: meta_content
+      group: video
       hidden: false
       interface: input
       note: null
@@ -2130,7 +4897,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 19
+      sort: 1
       special: null
       translations: null
       validation: null
@@ -2162,7 +4929,7 @@ fields:
       display: null
       display_options: null
       field: video_title
-      group: meta_content
+      group: meta_settings
       hidden: false
       interface: input
       note: null
@@ -2170,7 +4937,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 17
+      sort: 1
       special: null
       translations: null
       validation: null
@@ -2250,7 +5017,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 1
+      sort: 2
       special: null
       translations: null
       validation: null
@@ -2290,7 +5057,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 2
+      sort: 3
       special: null
       translations: null
       validation: null
@@ -2330,7 +5097,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 3
+      sort: 4
       special: null
       translations: null
       validation: null
@@ -2501,7 +5268,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 21
+      sort: 19
       special:
         - cast-json
       translations: null
@@ -2618,14 +5385,14 @@ fields:
       display_options: null
       field: visuel
       group: meta_content
-      hidden: false
+      hidden: true
       interface: select-dropdown-m2o
       note: null
       options: null
       readonly: false
       required: false
       searchable: true
-      sort: 22
+      sort: 20
       special:
         - m2o
       translations:
@@ -2668,7 +5435,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 14
+      sort: 12
       special:
         - file
       translations: null
@@ -2931,7 +5698,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 7
+      sort: 13
       special:
         - alias
         - no-data
@@ -2956,7 +5723,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 12
+      sort: 16
       special:
         - alias
         - no-data
@@ -2983,7 +5750,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 18
+      sort: 17
       special:
         - alias
         - no-data
@@ -3123,6 +5890,468 @@ fields:
       validation: null
       validation_message: null
       width: full
+  - collection: focus
+    field: dossiers
+    type: alias
+    meta:
+      collection: focus
+      conditions: null
+      display: null
+      display_options: null
+      field: dossiers
+      group: null
+      hidden: false
+      interface: list-m2m
+      note: Dossiers this item optionally belongs to
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 8
+      special:
+        - m2m
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+  - collection: focus
+    field: seo_title
+    type: string
+    meta:
+      collection: focus
+      conditions: null
+      display: null
+      display_options: null
+      field: seo_title
+      group: seo
+      hidden: false
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 1
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: seo_title
+      table: focus
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: focus
+    field: seo_description
+    type: text
+    meta:
+      collection: focus
+      conditions: null
+      display: null
+      display_options: null
+      field: seo_description
+      group: seo
+      hidden: false
+      interface: input-multiline
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 2
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: seo_description
+      table: focus
+      data_type: text
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: focus
+    field: seo_og_image
+    type: string
+    meta:
+      collection: focus
+      conditions: null
+      display: null
+      display_options: null
+      field: seo_og_image
+      group: seo
+      hidden: false
+      interface: input
+      note: CDN URL
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 3
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: seo_og_image
+      table: focus
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: focus
+    field: seo_noindex
+    type: boolean
+    meta:
+      collection: focus
+      conditions: null
+      display: null
+      display_options: null
+      field: seo_noindex
+      group: seo
+      hidden: false
+      interface: boolean
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 4
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: seo_noindex
+      table: focus
+      data_type: boolean
+      default_value: false
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: focus
+    field: video
+    type: alias
+    meta:
+      collection: focus
+      conditions: null
+      display: null
+      display_options: null
+      field: video
+      group: meta_tabs
+      hidden: false
+      interface: group-raw
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 5
+      special:
+        - alias
+        - no-data
+        - group
+      translations:
+        - language: en-US
+          translation: Field
+      validation: null
+      validation_message: null
+      width: full
+  - collection: focus
+    field: date_published
+    type: timestamp
+    meta:
+      collection: focus
+      conditions: null
+      display: null
+      display_options: null
+      field: date_published
+      group: null
+      hidden: false
+      interface: datetime
+      note: >-
+        When the item goes public on the site, RSS and sitemaps. Filled with the
+        creation time automatically; set a future time to schedule, or set it to
+        now when publishing an older draft. Memos/signals join the next 1 AM
+        newsletter after this time.
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 21
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: date_published
+      table: focus
+      data_type: timestamp with time zone
+      default_value: CURRENT_TIMESTAMP
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: focus
+    field: carousel
+    type: uuid
+    meta:
+      collection: focus
+      conditions: null
+      display: null
+      display_options: null
+      field: carousel
+      group: meta_content
+      hidden: false
+      interface: select-dropdown-m2o
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 20
+      special:
+        - m2o
+      translations:
+        - language: en-US
+          translation: Related carousel
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: carousel
+      table: focus
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: carousels
+      foreign_key_column: id
+  - collection: focus_dossiers
+    field: id
+    type: uuid
+    meta:
+      collection: focus_dossiers
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      searchable: true
+      sort: 1
+      special:
+        - uuid
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: focus_dossiers
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: true
+      is_indexed: false
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: focus_dossiers
+    field: focus_id
+    type: uuid
+    meta:
+      collection: focus_dossiers
+      conditions: null
+      display: null
+      display_options: null
+      field: focus_id
+      group: null
+      hidden: true
+      interface: select-dropdown-m2o
+      note: The focus item
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 2
+      special:
+        - m2o
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: focus_id
+      table: focus_dossiers
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: focus
+      foreign_key_column: id
+  - collection: focus_dossiers
+    field: dossier_id
+    type: uuid
+    meta:
+      collection: focus_dossiers
+      conditions: null
+      display: null
+      display_options: null
+      field: dossier_id
+      group: null
+      hidden: true
+      interface: select-dropdown-m2o
+      note: The dossier
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 3
+      special:
+        - m2o
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: dossier_id
+      table: focus_dossiers
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: dossiers
+      foreign_key_column: id
+  - collection: focus_dossiers
+    field: sort
+    type: integer
+    meta:
+      collection: focus_dossiers
+      conditions: null
+      display: null
+      display_options: null
+      field: sort
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 4
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: sort
+      table: focus_dossiers
+      data_type: integer
+      default_value: null
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
   - collection: memo
     field: id
     type: uuid
@@ -4548,7 +7777,7 @@ fields:
       translations: null
       validation: null
       validation_message: null
-      width: full
+      width: half
     schema:
       name: id
       table: memos
@@ -4575,18 +7804,18 @@ fields:
       display: null
       display_options: null
       field: slug
-      group: null
+      group: meta_content
       hidden: false
       interface: extension-wpslug
       note: null
       options:
-        template: '{{date}}-{{title}}'
+        template: '{{title}}'
         update:
           - create
       readonly: false
       required: true
       searchable: true
-      sort: 2
+      sort: 4
       special: null
       translations: null
       validation: null
@@ -4618,20 +7847,23 @@ fields:
       display: null
       display_options: null
       field: date
-      group: null
+      group: meta_content
       hidden: false
       interface: datetime
-      note: null
+      note: >-
+        Set automatically: the day (Kinshasa time) of "date_published". Groups
+        items into a web edition. The newsletter carries every item published
+        since its previous 1 AM send, whatever this date.
       options: null
-      readonly: false
-      required: true
+      readonly: true
+      required: false
       searchable: true
-      sort: 3
+      sort: 2
       special: null
       translations: null
       validation: null
       validation_message: null
-      width: full
+      width: half
     schema:
       name: date
       table: memos
@@ -4658,21 +7890,22 @@ fields:
       display: null
       display_options: null
       field: memo_digest
-      group: null
+      group: meta_content
       hidden: false
       interface: select-dropdown-m2o
       note: The day this item belongs to
-      options: null
+      options:
+        template: '{{date}}'
       readonly: false
       required: false
       searchable: true
-      sort: 4
+      sort: 5
       special:
         - m2o
       translations: null
       validation: null
       validation_message: null
-      width: full
+      width: half
     schema:
       name: memo_digest
       table: memos
@@ -4699,9 +7932,9 @@ fields:
       display: null
       display_options: null
       field: region
-      group: null
+      group: meta_content
       hidden: false
-      interface: radio-cards-interface
+      interface: select-dropdown
       note: null
       options:
         choices:
@@ -4714,12 +7947,12 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 5
+      sort: 6
       special: null
       translations: null
       validation: null
       validation_message: null
-      width: full
+      width: half
     schema:
       name: region
       table: memos
@@ -4746,7 +7979,7 @@ fields:
       display: null
       display_options: null
       field: category
-      group: null
+      group: meta_content
       hidden: false
       interface: input
       note: null
@@ -4754,12 +7987,12 @@ fields:
       readonly: false
       required: true
       searchable: true
-      sort: 6
+      sort: 7
       special: null
       translations: null
       validation: null
       validation_message: null
-      width: full
+      width: half
     schema:
       name: category
       table: memos
@@ -4786,7 +8019,7 @@ fields:
       display: null
       display_options: null
       field: subcategory
-      group: null
+      group: meta_content
       hidden: false
       interface: input
       note: null
@@ -4794,12 +8027,12 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 7
+      sort: 8
       special: null
       translations: null
       validation: null
       validation_message: null
-      width: full
+      width: half
     schema:
       name: subcategory
       table: memos
@@ -4826,7 +8059,7 @@ fields:
       display: null
       display_options: null
       field: title
-      group: null
+      group: meta_content
       hidden: false
       interface: input
       note: null
@@ -4834,7 +8067,7 @@ fields:
       readonly: false
       required: true
       searchable: true
-      sort: 8
+      sort: 3
       special: null
       translations: null
       validation: null
@@ -4866,15 +8099,15 @@ fields:
       display: null
       display_options: null
       field: what
-      group: null
+      group: meta_content
       hidden: false
-      interface: input-multiline
+      interface: input-rich-text-md
       note: null
       options: null
       readonly: false
       required: true
       searchable: true
-      sort: 9
+      sort: 12
       special: null
       translations: null
       validation: null
@@ -4906,7 +8139,7 @@ fields:
       display: null
       display_options: null
       field: teaser
-      group: null
+      group: meta_content
       hidden: false
       interface: input-multiline
       note: null
@@ -4914,7 +8147,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 10
+      sort: 14
       special: null
       translations: null
       validation: null
@@ -4946,15 +8179,15 @@ fields:
       display: null
       display_options: null
       field: why
-      group: null
+      group: meta_content
       hidden: false
-      interface: input-multiline
+      interface: input-rich-text-md
       note: null
       options: null
       readonly: false
       required: true
       searchable: true
-      sort: 11
+      sort: 13
       special: null
       translations: null
       validation: null
@@ -4986,7 +8219,7 @@ fields:
       display: null
       display_options: null
       field: sources
-      group: null
+      group: meta_content
       hidden: false
       interface: list
       note: Sources
@@ -5005,7 +8238,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 12
+      sort: 15
       special:
         - cast-json
       translations: null
@@ -5038,7 +8271,7 @@ fields:
       display: null
       display_options: null
       field: signal
-      group: null
+      group: meta_content
       hidden: false
       interface: input
       note: null
@@ -5046,7 +8279,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 13
+      sort: 16
       special: null
       translations: null
       validation: null
@@ -5075,10 +8308,10 @@ fields:
     meta:
       collection: memos
       conditions: null
-      display: null
+      display: image
       display_options: null
       field: thumbnail_file
-      group: null
+      group: meta_content
       hidden: false
       interface: file-image
       note: null
@@ -5086,7 +8319,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 14
+      sort: 9
       special:
         - file
       translations: null
@@ -5119,15 +8352,15 @@ fields:
       display: null
       display_options: null
       field: image_alt
-      group: null
+      group: meta_content
       hidden: false
-      interface: input-multiline
+      interface: input
       note: null
       options: null
       readonly: false
       required: false
       searchable: true
-      sort: 15
+      sort: 10
       special: null
       translations: null
       validation: null
@@ -5159,7 +8392,7 @@ fields:
       display: null
       display_options: null
       field: image_credit
-      group: null
+      group: meta_content
       hidden: false
       interface: input
       note: null
@@ -5167,7 +8400,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 16
+      sort: 11
       special: null
       translations: null
       validation: null
@@ -5199,7 +8432,7 @@ fields:
       display: null
       display_options: null
       field: featured
-      group: null
+      group: meta_content
       hidden: false
       interface: boolean
       note: null
@@ -5239,9 +8472,9 @@ fields:
       display: labels
       display_options: null
       field: status
-      group: null
+      group: meta_content
       hidden: false
-      interface: radio-cards-interface
+      interface: select-dropdown
       note: null
       options:
         choices:
@@ -5254,7 +8487,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 18
+      sort: 1
       special: null
       translations: null
       validation: null
@@ -5294,12 +8527,12 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 19
+      sort: 2
       special: null
       translations: null
       validation: null
       validation_message: null
-      width: full
+      width: half
     schema:
       name: sort
       table: memos
@@ -5335,7 +8568,7 @@ fields:
       readonly: true
       required: false
       searchable: true
-      sort: 20
+      sort: 3
       special:
         - user-created
       translations: null
@@ -5376,7 +8609,7 @@ fields:
       readonly: true
       required: false
       searchable: true
-      sort: 21
+      sort: 5
       special:
         - date-created
       translations: null
@@ -5418,7 +8651,7 @@ fields:
       readonly: true
       required: false
       searchable: true
-      sort: 22
+      sort: 4
       special:
         - user-updated
       translations: null
@@ -5459,7 +8692,7 @@ fields:
       readonly: true
       required: false
       searchable: true
-      sort: 23
+      sort: 6
       special:
         - date-updated
       translations: null
@@ -5474,6 +8707,364 @@ fields:
       max_length: null
       numeric_precision: null
       numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: memos
+    field: meta_tabs
+    type: alias
+    meta:
+      collection: memos
+      conditions: null
+      display: null
+      display_options: null
+      field: meta_tabs
+      group: null
+      hidden: false
+      interface: group-tabs
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 7
+      special:
+        - alias
+        - no-data
+        - group
+      translations:
+        - language: en-US
+          translation: Tabs
+      validation: null
+      validation_message: null
+      width: full
+  - collection: memos
+    field: meta_content
+    type: alias
+    meta:
+      collection: memos
+      conditions: null
+      display: null
+      display_options: null
+      field: meta_content
+      group: meta_tabs
+      hidden: false
+      interface: group-raw
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 1
+      special:
+        - alias
+        - no-data
+        - group
+      translations:
+        - language: en-US
+          translation: Content
+      validation: null
+      validation_message: null
+      width: full
+  - collection: memos
+    field: meta_seo
+    type: alias
+    meta:
+      collection: memos
+      conditions: null
+      display: null
+      display_options: null
+      field: meta_seo
+      group: meta_tabs
+      hidden: false
+      interface: group-raw
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 2
+      special:
+        - alias
+        - no-data
+        - group
+      translations:
+        - language: en-US
+          translation: SEO
+      validation: null
+      validation_message: null
+      width: full
+  - collection: memos
+    field: seo
+    type: json
+    meta:
+      collection: memos
+      conditions: null
+      display: null
+      display_options: null
+      field: seo
+      group: meta_seo
+      hidden: false
+      interface: seo-interface
+      note: null
+      options:
+        descriptionTemplate: '{{teaser}}'
+        titleTemplate: '{{title}}'
+      readonly: false
+      required: false
+      searchable: true
+      sort: 1
+      special:
+        - cast-json
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: seo
+      table: memos
+      data_type: json
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: memos
+    field: dossiers
+    type: alias
+    meta:
+      collection: memos
+      conditions: null
+      display: null
+      display_options: null
+      field: dossiers
+      group: null
+      hidden: false
+      interface: list-m2m
+      note: Dossiers this item optionally belongs to
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 18
+      special:
+        - m2m
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+  - collection: memos
+    field: date_published
+    type: timestamp
+    meta:
+      collection: memos
+      conditions: null
+      display: null
+      display_options: null
+      field: date_published
+      group: null
+      hidden: false
+      interface: datetime
+      note: >-
+        When the item goes public on the site, RSS and sitemaps. Filled with the
+        creation time automatically; set a future time to schedule, or set it to
+        now when publishing an older draft. Memos/signals join the next 1 AM
+        newsletter after this time.
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 19
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: date_published
+      table: memos
+      data_type: timestamp with time zone
+      default_value: CURRENT_TIMESTAMP
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: memos_dossiers
+    field: id
+    type: uuid
+    meta:
+      collection: memos_dossiers
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      searchable: true
+      sort: 1
+      special:
+        - uuid
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: memos_dossiers
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: true
+      is_indexed: false
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: memos_dossiers
+    field: memo_id
+    type: uuid
+    meta:
+      collection: memos_dossiers
+      conditions: null
+      display: null
+      display_options: null
+      field: memo_id
+      group: null
+      hidden: true
+      interface: select-dropdown-m2o
+      note: The memos item
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 2
+      special:
+        - m2o
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: memo_id
+      table: memos_dossiers
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: memos
+      foreign_key_column: id
+  - collection: memos_dossiers
+    field: dossier_id
+    type: uuid
+    meta:
+      collection: memos_dossiers
+      conditions: null
+      display: null
+      display_options: null
+      field: dossier_id
+      group: null
+      hidden: true
+      interface: select-dropdown-m2o
+      note: The dossier
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 3
+      special:
+        - m2o
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: dossier_id
+      table: memos_dossiers
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: dossiers
+      foreign_key_column: id
+  - collection: memos_dossiers
+    field: sort
+    type: integer
+    meta:
+      collection: memos_dossiers
+      conditions: null
+      display: null
+      display_options: null
+      field: sort
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 4
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: sort
+      table: memos_dossiers
+      data_type: integer
+      default_value: null
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
       is_nullable: true
       is_unique: false
       is_indexed: false
@@ -5506,7 +9097,7 @@ fields:
       translations: null
       validation: null
       validation_message: null
-      width: full
+      width: half
     schema:
       name: id
       table: pages
@@ -5533,7 +9124,7 @@ fields:
       display: null
       display_options: null
       field: slug
-      group: null
+      group: meta_content
       hidden: false
       interface: extension-wpslug
       note: Stable natural key from the original filename
@@ -5544,7 +9135,7 @@ fields:
       readonly: false
       required: true
       searchable: true
-      sort: 2
+      sort: 4
       special: null
       translations: null
       validation: null
@@ -5576,7 +9167,7 @@ fields:
       display: null
       display_options: null
       field: title
-      group: null
+      group: meta_content
       hidden: false
       interface: input
       note: null
@@ -5616,7 +9207,7 @@ fields:
       display: null
       display_options: null
       field: description
-      group: null
+      group: meta_content
       hidden: false
       interface: input
       note: null
@@ -5624,7 +9215,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 4
+      sort: 5
       special: null
       translations: null
       validation: null
@@ -5656,7 +9247,7 @@ fields:
       display: null
       display_options: null
       field: last_updated
-      group: null
+      group: meta_content
       hidden: false
       interface: datetime
       note: null
@@ -5664,12 +9255,12 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 5
+      sort: 1
       special: null
       translations: null
       validation: null
       validation_message: null
-      width: full
+      width: half
     schema:
       name: last_updated
       table: pages
@@ -5696,9 +9287,9 @@ fields:
       display: labels
       display_options: null
       field: status
-      group: null
+      group: meta_content
       hidden: false
-      interface: radio-cards-interface
+      interface: select-dropdown
       note: null
       options:
         choices:
@@ -5711,7 +9302,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 6
+      sort: 2
       special: null
       translations: null
       validation: null
@@ -5743,7 +9334,7 @@ fields:
       display: null
       display_options: null
       field: body
-      group: null
+      group: meta_content
       hidden: false
       interface: input-rich-text-md
       note: null
@@ -5751,7 +9342,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 7
+      sort: 6
       special: null
       translations: null
       validation: null
@@ -5791,7 +9382,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 1
+      sort: 7
       special: null
       translations: null
       validation: null
@@ -5831,7 +9422,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 2
+      sort: 10
       special: null
       translations: null
       validation: null
@@ -5871,7 +9462,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 3
+      sort: 8
       special: null
       translations: null
       validation: null
@@ -5911,7 +9502,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 4
+      sort: 11
       special: null
       translations: null
       validation: null
@@ -5952,7 +9543,7 @@ fields:
       readonly: true
       required: false
       searchable: true
-      sort: 9
+      sort: 5
       special:
         - user-created
       translations: null
@@ -5993,7 +9584,7 @@ fields:
       readonly: true
       required: false
       searchable: true
-      sort: 10
+      sort: 4
       special:
         - date-created
       translations: null
@@ -6027,14 +9618,14 @@ fields:
       display_options: null
       field: seo_og_image_file
       group: null
-      hidden: false
+      hidden: true
       interface: file-image
       note: Replaces legacy text field "seo_og_image"
       options: null
       readonly: false
       required: false
       searchable: true
-      sort: 11
+      sort: 9
       special:
         - file
       translations: null
@@ -6075,12 +9666,12 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 12
+      sort: 2
       special: null
       translations: null
       validation: null
       validation_message: null
-      width: full
+      width: half
     schema:
       name: sort
       table: pages
@@ -6116,7 +9707,7 @@ fields:
       readonly: true
       required: false
       searchable: true
-      sort: 13
+      sort: 3
       special:
         - user-updated
       translations: null
@@ -6157,7 +9748,7 @@ fields:
       readonly: true
       required: false
       searchable: true
-      sort: 14
+      sort: 6
       special:
         - date-updated
       translations: null
@@ -6190,7 +9781,7 @@ fields:
       display: seo-display
       display_options: null
       field: seo
-      group: null
+      group: meta_seo
       hidden: false
       interface: seo-interface
       note: >-
@@ -6203,7 +9794,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 15
+      sort: 1
       special:
         - cast-json
       translations: null
@@ -6227,6 +9818,90 @@ fields:
       has_auto_increment: false
       foreign_key_table: null
       foreign_key_column: null
+  - collection: pages
+    field: meta_tabs
+    type: alias
+    meta:
+      collection: pages
+      conditions: null
+      display: null
+      display_options: null
+      field: meta_tabs
+      group: null
+      hidden: false
+      interface: group-tabs
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 12
+      special:
+        - alias
+        - no-data
+        - group
+      translations:
+        - language: en-US
+          translation: Tabs
+      validation: null
+      validation_message: null
+      width: full
+  - collection: pages
+    field: meta_content
+    type: alias
+    meta:
+      collection: pages
+      conditions: null
+      display: null
+      display_options: null
+      field: meta_content
+      group: meta_tabs
+      hidden: false
+      interface: group-raw
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 1
+      special:
+        - alias
+        - no-data
+        - group
+      translations:
+        - language: en-US
+          translation: Content
+      validation: null
+      validation_message: null
+      width: full
+  - collection: pages
+    field: meta_seo
+    type: alias
+    meta:
+      collection: pages
+      conditions: null
+      display: null
+      display_options: null
+      field: meta_seo
+      group: meta_tabs
+      hidden: false
+      interface: group-raw
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 2
+      special:
+        - alias
+        - no-data
+        - group
+      translations:
+        - language: en-US
+          translation: SEO
+      validation: null
+      validation_message: null
+      width: full
   - collection: signal
     field: id
     type: uuid
@@ -7691,7 +11366,7 @@ fields:
       translations: null
       validation: null
       validation_message: null
-      width: full
+      width: half
     schema:
       name: id
       table: signals
@@ -7718,18 +11393,18 @@ fields:
       display: null
       display_options: null
       field: slug
-      group: null
+      group: meta_content
       hidden: false
       interface: extension-wpslug
       note: null
       options:
-        template: '{{date}}-{{title}}'
+        template: '{{title}}'
         update:
           - create
       readonly: false
       required: true
       searchable: true
-      sort: 2
+      sort: 8
       special: null
       translations: null
       validation: null
@@ -7761,20 +11436,23 @@ fields:
       display: null
       display_options: null
       field: date
-      group: null
+      group: meta_content
       hidden: false
       interface: datetime
-      note: null
+      note: >-
+        Set automatically: the day (Kinshasa time) of "date_published". Groups
+        items into a web edition. The newsletter carries every item published
+        since its previous 1 AM send, whatever this date.
       options: null
-      readonly: false
-      required: true
+      readonly: true
+      required: false
       searchable: true
-      sort: 3
+      sort: 2
       special: null
       translations: null
       validation: null
       validation_message: null
-      width: full
+      width: half
     schema:
       name: date
       table: signals
@@ -7801,7 +11479,7 @@ fields:
       display: null
       display_options: null
       field: signal_digest
-      group: null
+      group: meta_content
       hidden: false
       interface: select-dropdown-m2o
       note: The day this item belongs to
@@ -7809,13 +11487,13 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 4
+      sort: 3
       special:
         - m2o
       translations: null
       validation: null
       validation_message: null
-      width: full
+      width: half
     schema:
       name: signal_digest
       table: signals
@@ -7842,9 +11520,9 @@ fields:
       display: null
       display_options: null
       field: region
-      group: null
+      group: meta_content
       hidden: false
-      interface: radio-cards-interface
+      interface: select-dropdown
       note: null
       options:
         choices:
@@ -7857,12 +11535,12 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 5
+      sort: 4
       special: null
       translations: null
       validation: null
       validation_message: null
-      width: full
+      width: half
     schema:
       name: region
       table: signals
@@ -7889,7 +11567,7 @@ fields:
       display: null
       display_options: null
       field: category
-      group: null
+      group: meta_content
       hidden: false
       interface: input
       note: null
@@ -7897,12 +11575,12 @@ fields:
       readonly: false
       required: true
       searchable: true
-      sort: 6
+      sort: 5
       special: null
       translations: null
       validation: null
       validation_message: null
-      width: full
+      width: half
     schema:
       name: category
       table: signals
@@ -7929,7 +11607,7 @@ fields:
       display: null
       display_options: null
       field: subcategory
-      group: null
+      group: meta_content
       hidden: false
       interface: input
       note: null
@@ -7937,12 +11615,12 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 7
+      sort: 6
       special: null
       translations: null
       validation: null
       validation_message: null
-      width: full
+      width: half
     schema:
       name: subcategory
       table: signals
@@ -7969,7 +11647,7 @@ fields:
       display: null
       display_options: null
       field: title
-      group: null
+      group: meta_content
       hidden: false
       interface: input
       note: null
@@ -7977,7 +11655,7 @@ fields:
       readonly: false
       required: true
       searchable: true
-      sort: 8
+      sort: 7
       special: null
       translations: null
       validation: null
@@ -8009,15 +11687,15 @@ fields:
       display: null
       display_options: null
       field: what
-      group: null
+      group: meta_content
       hidden: false
-      interface: input-multiline
+      interface: input-rich-text-md
       note: null
       options: null
       readonly: false
       required: true
       searchable: true
-      sort: 9
+      sort: 13
       special: null
       translations: null
       validation: null
@@ -8049,7 +11727,7 @@ fields:
       display: null
       display_options: null
       field: teaser
-      group: null
+      group: meta_content
       hidden: false
       interface: input-multiline
       note: null
@@ -8057,7 +11735,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 10
+      sort: 12
       special: null
       translations: null
       validation: null
@@ -8089,15 +11767,15 @@ fields:
       display: null
       display_options: null
       field: why
-      group: null
+      group: meta_content
       hidden: false
-      interface: input-multiline
+      interface: input-rich-text-md
       note: null
       options: null
       readonly: false
       required: true
       searchable: true
-      sort: 11
+      sort: 14
       special: null
       translations: null
       validation: null
@@ -8129,7 +11807,7 @@ fields:
       display: null
       display_options: null
       field: sources
-      group: null
+      group: meta_content
       hidden: false
       interface: list
       note: Sources
@@ -8148,7 +11826,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 12
+      sort: 15
       special:
         - cast-json
       translations: null
@@ -8181,7 +11859,7 @@ fields:
       display: null
       display_options: null
       field: signal
-      group: null
+      group: meta_content
       hidden: false
       interface: input
       note: null
@@ -8189,7 +11867,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 13
+      sort: 16
       special: null
       translations: null
       validation: null
@@ -8218,10 +11896,10 @@ fields:
     meta:
       collection: signals
       conditions: null
-      display: null
+      display: image
       display_options: null
       field: thumbnail_file
-      group: null
+      group: meta_content
       hidden: false
       interface: file-image
       note: null
@@ -8229,7 +11907,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 14
+      sort: 9
       special:
         - file
       translations: null
@@ -8262,7 +11940,7 @@ fields:
       display: null
       display_options: null
       field: image_alt
-      group: null
+      group: meta_content
       hidden: false
       interface: input-multiline
       note: null
@@ -8270,12 +11948,12 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 15
+      sort: 10
       special: null
       translations: null
       validation: null
       validation_message: null
-      width: full
+      width: half
     schema:
       name: image_alt
       table: signals
@@ -8302,7 +11980,7 @@ fields:
       display: null
       display_options: null
       field: image_credit
-      group: null
+      group: meta_content
       hidden: false
       interface: input
       note: null
@@ -8310,12 +11988,12 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 16
+      sort: 11
       special: null
       translations: null
       validation: null
       validation_message: null
-      width: full
+      width: half
     schema:
       name: image_credit
       table: signals
@@ -8342,7 +12020,7 @@ fields:
       display: null
       display_options: null
       field: featured
-      group: null
+      group: meta_content
       hidden: false
       interface: boolean
       note: null
@@ -8382,9 +12060,9 @@ fields:
       display: labels
       display_options: null
       field: status
-      group: null
+      group: meta_content
       hidden: false
-      interface: radio-cards-interface
+      interface: select-dropdown
       note: null
       options:
         choices:
@@ -8397,7 +12075,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 18
+      sort: 1
       special: null
       translations: null
       validation: null
@@ -8437,12 +12115,12 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 19
+      sort: 2
       special: null
       translations: null
       validation: null
       validation_message: null
-      width: full
+      width: half
     schema:
       name: sort
       table: signals
@@ -8478,7 +12156,7 @@ fields:
       readonly: true
       required: false
       searchable: true
-      sort: 20
+      sort: 3
       special:
         - user-created
       translations: null
@@ -8519,7 +12197,7 @@ fields:
       readonly: true
       required: false
       searchable: true
-      sort: 21
+      sort: 6
       special:
         - date-created
       translations: null
@@ -8561,7 +12239,7 @@ fields:
       readonly: true
       required: false
       searchable: true
-      sort: 22
+      sort: 5
       special:
         - user-updated
       translations: null
@@ -8602,7 +12280,7 @@ fields:
       readonly: true
       required: false
       searchable: true
-      sort: 23
+      sort: 4
       special:
         - date-updated
       translations: null
@@ -8617,6 +12295,364 @@ fields:
       max_length: null
       numeric_precision: null
       numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: signals
+    field: meta_tabs
+    type: alias
+    meta:
+      collection: signals
+      conditions: null
+      display: null
+      display_options: null
+      field: meta_tabs
+      group: null
+      hidden: false
+      interface: group-tabs
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 7
+      special:
+        - alias
+        - no-data
+        - group
+      translations:
+        - language: en-US
+          translation: Tabs
+      validation: null
+      validation_message: null
+      width: full
+  - collection: signals
+    field: meta_content
+    type: alias
+    meta:
+      collection: signals
+      conditions: null
+      display: null
+      display_options: null
+      field: meta_content
+      group: meta_tabs
+      hidden: false
+      interface: group-raw
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 1
+      special:
+        - alias
+        - no-data
+        - group
+      translations:
+        - language: en-US
+          translation: Content
+      validation: null
+      validation_message: null
+      width: full
+  - collection: signals
+    field: meta_seo
+    type: alias
+    meta:
+      collection: signals
+      conditions: null
+      display: null
+      display_options: null
+      field: meta_seo
+      group: meta_tabs
+      hidden: false
+      interface: group-raw
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 2
+      special:
+        - alias
+        - no-data
+        - group
+      translations:
+        - language: en-US
+          translation: SEO
+      validation: null
+      validation_message: null
+      width: full
+  - collection: signals
+    field: seo
+    type: json
+    meta:
+      collection: signals
+      conditions: null
+      display: null
+      display_options: null
+      field: seo
+      group: meta_seo
+      hidden: false
+      interface: seo-interface
+      note: null
+      options:
+        descriptionTemplate: '{{teaser}}'
+        titleTemplate: '{{title}}'
+      readonly: false
+      required: false
+      searchable: true
+      sort: 1
+      special:
+        - cast-json
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: seo
+      table: signals
+      data_type: json
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: signals
+    field: dossiers
+    type: alias
+    meta:
+      collection: signals
+      conditions: null
+      display: null
+      display_options: null
+      field: dossiers
+      group: null
+      hidden: false
+      interface: list-m2m
+      note: Dossiers this item optionally belongs to
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 18
+      special:
+        - m2m
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+  - collection: signals
+    field: date_published
+    type: timestamp
+    meta:
+      collection: signals
+      conditions: null
+      display: null
+      display_options: null
+      field: date_published
+      group: null
+      hidden: false
+      interface: datetime
+      note: >-
+        When the item goes public on the site, RSS and sitemaps. Filled with the
+        creation time automatically; set a future time to schedule, or set it to
+        now when publishing an older draft. Memos/signals join the next 1 AM
+        newsletter after this time.
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 19
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: date_published
+      table: signals
+      data_type: timestamp with time zone
+      default_value: CURRENT_TIMESTAMP
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: signals_dossiers
+    field: id
+    type: uuid
+    meta:
+      collection: signals_dossiers
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      searchable: true
+      sort: 1
+      special:
+        - uuid
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: signals_dossiers
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: true
+      is_indexed: false
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: signals_dossiers
+    field: signal_id
+    type: uuid
+    meta:
+      collection: signals_dossiers
+      conditions: null
+      display: null
+      display_options: null
+      field: signal_id
+      group: null
+      hidden: true
+      interface: select-dropdown-m2o
+      note: The signals item
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 2
+      special:
+        - m2o
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: signal_id
+      table: signals_dossiers
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: signals
+      foreign_key_column: id
+  - collection: signals_dossiers
+    field: dossier_id
+    type: uuid
+    meta:
+      collection: signals_dossiers
+      conditions: null
+      display: null
+      display_options: null
+      field: dossier_id
+      group: null
+      hidden: true
+      interface: select-dropdown-m2o
+      note: The dossier
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 3
+      special:
+        - m2o
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: dossier_id
+      table: signals_dossiers
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: dossiers
+      foreign_key_column: id
+  - collection: signals_dossiers
+    field: sort
+    type: integer
+    meta:
+      collection: signals_dossiers
+      conditions: null
+      display: null
+      display_options: null
+      field: sort
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 4
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: sort
+      table: signals_dossiers
+      data_type: integer
+      default_value: null
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
       is_nullable: true
       is_unique: false
       is_indexed: false
@@ -8649,7 +12685,7 @@ fields:
       translations: null
       validation: null
       validation_message: null
-      width: full
+      width: half
     schema:
       name: id
       table: video
@@ -8676,7 +12712,7 @@ fields:
       display: null
       display_options: null
       field: slug
-      group: null
+      group: meta_content
       hidden: false
       interface: extension-wpslug
       note: Stable natural key from the original filename
@@ -8687,7 +12723,7 @@ fields:
       readonly: false
       required: true
       searchable: true
-      sort: 2
+      sort: 4
       special: null
       translations: null
       validation: null
@@ -8719,7 +12755,7 @@ fields:
       display: null
       display_options: null
       field: title
-      group: null
+      group: meta_content
       hidden: false
       interface: input
       note: null
@@ -8759,7 +12795,7 @@ fields:
       display: null
       display_options: null
       field: description
-      group: null
+      group: meta_content
       hidden: false
       interface: input-multiline
       note: null
@@ -8767,7 +12803,7 @@ fields:
       readonly: false
       required: true
       searchable: true
-      sort: 4
+      sort: 5
       special: null
       translations: null
       validation: null
@@ -8799,7 +12835,7 @@ fields:
       display: null
       display_options: null
       field: date
-      group: null
+      group: meta_content
       hidden: false
       interface: datetime
       note: null
@@ -8807,12 +12843,12 @@ fields:
       readonly: false
       required: true
       searchable: true
-      sort: 5
+      sort: 1
       special: null
       translations: null
       validation: null
       validation_message: null
-      width: full
+      width: half
     schema:
       name: date
       table: video
@@ -8839,9 +12875,9 @@ fields:
       display: labels
       display_options: null
       field: status
-      group: null
+      group: meta_content
       hidden: false
-      interface: radio-cards-interface
+      interface: select-dropdown
       note: null
       options:
         choices:
@@ -8854,7 +12890,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 6
+      sort: 2
       special: null
       translations: null
       validation: null
@@ -8886,7 +12922,7 @@ fields:
       display: null
       display_options: null
       field: duration
-      group: null
+      group: meta_content
       hidden: false
       interface: input
       note: null
@@ -8894,7 +12930,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 7
+      sort: 6
       special: null
       translations: null
       validation: null
@@ -8926,7 +12962,7 @@ fields:
       display: null
       display_options: null
       field: thumbnail
-      group: null
+      group: meta_content
       hidden: true
       interface: input
       note: Legacy value, superseded by "thumbnail_file"
@@ -8966,9 +13002,9 @@ fields:
       display: null
       display_options: null
       field: platform
-      group: null
+      group: meta_content
       hidden: false
-      interface: radio-cards-interface
+      interface: select-dropdown
       note: null
       options:
         choices:
@@ -8981,12 +13017,12 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 9
+      sort: 10
       special: null
       translations: null
       validation: null
       validation_message: null
-      width: full
+      width: half
     schema:
       name: platform
       table: video
@@ -9013,7 +13049,7 @@ fields:
       display: null
       display_options: null
       field: video_url
-      group: null
+      group: meta_content
       hidden: false
       interface: input
       note: null
@@ -9021,7 +13057,7 @@ fields:
       readonly: false
       required: true
       searchable: true
-      sort: 10
+      sort: 9
       special: null
       translations: null
       validation: null
@@ -9036,166 +13072,6 @@ fields:
       numeric_precision: null
       numeric_scale: null
       is_nullable: false
-      is_unique: false
-      is_indexed: false
-      is_primary_key: false
-      is_generated: false
-      generation_expression: null
-      has_auto_increment: false
-      foreign_key_table: null
-      foreign_key_column: null
-  - collection: video
-    field: seo_title
-    type: string
-    meta:
-      collection: video
-      conditions: null
-      display: null
-      display_options: null
-      field: seo_title
-      group: null
-      hidden: true
-      interface: input
-      note: null
-      options: null
-      readonly: false
-      required: false
-      searchable: true
-      sort: 1
-      special: null
-      translations: null
-      validation: null
-      validation_message: null
-      width: full
-    schema:
-      name: seo_title
-      table: video
-      data_type: character varying
-      default_value: null
-      max_length: 255
-      numeric_precision: null
-      numeric_scale: null
-      is_nullable: true
-      is_unique: false
-      is_indexed: false
-      is_primary_key: false
-      is_generated: false
-      generation_expression: null
-      has_auto_increment: false
-      foreign_key_table: null
-      foreign_key_column: null
-  - collection: video
-    field: seo_description
-    type: text
-    meta:
-      collection: video
-      conditions: null
-      display: null
-      display_options: null
-      field: seo_description
-      group: null
-      hidden: true
-      interface: input-multiline
-      note: null
-      options: null
-      readonly: false
-      required: false
-      searchable: true
-      sort: 2
-      special: null
-      translations: null
-      validation: null
-      validation_message: null
-      width: full
-    schema:
-      name: seo_description
-      table: video
-      data_type: text
-      default_value: null
-      max_length: null
-      numeric_precision: null
-      numeric_scale: null
-      is_nullable: true
-      is_unique: false
-      is_indexed: false
-      is_primary_key: false
-      is_generated: false
-      generation_expression: null
-      has_auto_increment: false
-      foreign_key_table: null
-      foreign_key_column: null
-  - collection: video
-    field: seo_og_image
-    type: string
-    meta:
-      collection: video
-      conditions: null
-      display: null
-      display_options: null
-      field: seo_og_image
-      group: null
-      hidden: true
-      interface: input
-      note: Legacy value, superseded by "seo_og_image_file"
-      options: null
-      readonly: false
-      required: false
-      searchable: true
-      sort: 3
-      special: null
-      translations: null
-      validation: null
-      validation_message: null
-      width: full
-    schema:
-      name: seo_og_image
-      table: video
-      data_type: character varying
-      default_value: null
-      max_length: 255
-      numeric_precision: null
-      numeric_scale: null
-      is_nullable: true
-      is_unique: false
-      is_indexed: false
-      is_primary_key: false
-      is_generated: false
-      generation_expression: null
-      has_auto_increment: false
-      foreign_key_table: null
-      foreign_key_column: null
-  - collection: video
-    field: seo_noindex
-    type: boolean
-    meta:
-      collection: video
-      conditions: null
-      display: null
-      display_options: null
-      field: seo_noindex
-      group: null
-      hidden: true
-      interface: boolean
-      note: null
-      options: null
-      readonly: false
-      required: false
-      searchable: true
-      sort: 4
-      special: null
-      translations: null
-      validation: null
-      validation_message: null
-      width: full
-    schema:
-      name: seo_noindex
-      table: video
-      data_type: boolean
-      default_value: false
-      max_length: null
-      numeric_precision: null
-      numeric_scale: null
-      is_nullable: true
       is_unique: false
       is_indexed: false
       is_primary_key: false
@@ -9222,7 +13098,7 @@ fields:
       readonly: true
       required: false
       searchable: true
-      sort: 12
+      sort: 5
       special:
         - user-created
       translations: null
@@ -9263,7 +13139,7 @@ fields:
       readonly: true
       required: false
       searchable: true
-      sort: 13
+      sort: 4
       special:
         - date-created
       translations: null
@@ -9293,10 +13169,10 @@ fields:
     meta:
       collection: video
       conditions: null
-      display: null
+      display: image
       display_options: null
       field: thumbnail_file
-      group: null
+      group: meta_content
       hidden: false
       interface: file-image
       note: Replaces legacy text field "thumbnail"
@@ -9304,7 +13180,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 14
+      sort: 7
       special:
         - file
       translations: null
@@ -9313,47 +13189,6 @@ fields:
       width: full
     schema:
       name: thumbnail_file
-      table: video
-      data_type: uuid
-      default_value: null
-      max_length: null
-      numeric_precision: null
-      numeric_scale: null
-      is_nullable: true
-      is_unique: false
-      is_indexed: false
-      is_primary_key: false
-      is_generated: false
-      generation_expression: null
-      has_auto_increment: false
-      foreign_key_table: directus_files
-      foreign_key_column: id
-  - collection: video
-    field: seo_og_image_file
-    type: uuid
-    meta:
-      collection: video
-      conditions: null
-      display: null
-      display_options: null
-      field: seo_og_image_file
-      group: null
-      hidden: false
-      interface: file-image
-      note: Replaces legacy text field "seo_og_image"
-      options: null
-      readonly: false
-      required: false
-      searchable: true
-      sort: 15
-      special:
-        - file
-      translations: null
-      validation: null
-      validation_message: null
-      width: full
-    schema:
-      name: seo_og_image_file
       table: video
       data_type: uuid
       default_value: null
@@ -9386,12 +13221,12 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 16
+      sort: 2
       special: null
       translations: null
       validation: null
       validation_message: null
-      width: full
+      width: half
     schema:
       name: sort
       table: video
@@ -9427,7 +13262,7 @@ fields:
       readonly: true
       required: false
       searchable: true
-      sort: 17
+      sort: 3
       special:
         - user-updated
       translations: null
@@ -9468,7 +13303,7 @@ fields:
       readonly: true
       required: false
       searchable: true
-      sort: 18
+      sort: 6
       special:
         - date-updated
       translations: null
@@ -9501,7 +13336,7 @@ fields:
       display: seo-display
       display_options: null
       field: seo
-      group: null
+      group: meta_seo
       hidden: false
       interface: seo-interface
       note: >-
@@ -9514,7 +13349,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 19
+      sort: 1
       special:
         - cast-json
       translations: null
@@ -9526,6 +13361,339 @@ fields:
       table: video
       data_type: json
       default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: video
+    field: meta_tabs
+    type: alias
+    meta:
+      collection: video
+      conditions: null
+      display: null
+      display_options: null
+      field: meta_tabs
+      group: null
+      hidden: false
+      interface: group-tabs
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 7
+      special:
+        - alias
+        - no-data
+        - group
+      translations:
+        - language: en-US
+          translation: Tabs
+      validation: null
+      validation_message: null
+      width: full
+  - collection: video
+    field: meta_seo
+    type: alias
+    meta:
+      collection: video
+      conditions: null
+      display: null
+      display_options: null
+      field: meta_seo
+      group: meta_tabs
+      hidden: false
+      interface: group-raw
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 2
+      special:
+        - alias
+        - no-data
+        - group
+      translations:
+        - language: en-US
+          translation: SEO
+      validation: null
+      validation_message: null
+      width: full
+  - collection: video
+    field: meta_content
+    type: alias
+    meta:
+      collection: video
+      conditions: null
+      display: null
+      display_options: null
+      field: meta_content
+      group: meta_tabs
+      hidden: false
+      interface: group-raw
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 1
+      special:
+        - alias
+        - no-data
+        - group
+      translations:
+        - language: en-US
+          translation: Content
+      validation: null
+      validation_message: null
+      width: full
+  - collection: video
+    field: orientation
+    type: string
+    meta:
+      collection: video
+      conditions: null
+      display: null
+      display_options: null
+      field: orientation
+      group: meta_content
+      hidden: false
+      interface: select-dropdown
+      note: Used by the frontend to pick a vertical or horizontal video layout
+      options:
+        choices:
+          - text: Vertical
+            value: vertical
+          - text: Horizontal
+            value: horizontal
+      readonly: false
+      required: false
+      searchable: true
+      sort: 11
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: orientation
+      table: video
+      data_type: character varying
+      default_value: horizontal
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: video
+    field: seo_title
+    type: string
+    meta:
+      collection: video
+      conditions: null
+      display: null
+      display_options: null
+      field: seo_title
+      group: seo
+      hidden: false
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 1
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: seo_title
+      table: video
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: video
+    field: seo_description
+    type: text
+    meta:
+      collection: video
+      conditions: null
+      display: null
+      display_options: null
+      field: seo_description
+      group: seo
+      hidden: false
+      interface: input-multiline
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 2
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: seo_description
+      table: video
+      data_type: text
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: video
+    field: seo_og_image
+    type: string
+    meta:
+      collection: video
+      conditions: null
+      display: null
+      display_options: null
+      field: seo_og_image
+      group: seo
+      hidden: false
+      interface: input
+      note: CDN URL
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 3
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: seo_og_image
+      table: video
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: video
+    field: seo_noindex
+    type: boolean
+    meta:
+      collection: video
+      conditions: null
+      display: null
+      display_options: null
+      field: seo_noindex
+      group: seo
+      hidden: false
+      interface: boolean
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 4
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: seo_noindex
+      table: video
+      data_type: boolean
+      default_value: false
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: video
+    field: date_published
+    type: timestamp
+    meta:
+      collection: video
+      conditions: null
+      display: null
+      display_options: null
+      field: date_published
+      group: null
+      hidden: false
+      interface: datetime
+      note: >-
+        When the item goes public on the site, RSS and sitemaps. Filled with the
+        creation time automatically; set a future time to schedule, or set it to
+        now when publishing an older draft. Memos/signals join the next 1 AM
+        newsletter after this time.
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 12
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: date_published
+      table: video
+      data_type: timestamp with time zone
+      default_value: CURRENT_TIMESTAMP
       max_length: null
       numeric_precision: null
       numeric_scale: null
@@ -9561,7 +13729,7 @@ fields:
       translations: null
       validation: null
       validation_message: null
-      width: full
+      width: half
     schema:
       name: id
       table: visuels
@@ -9588,7 +13756,7 @@ fields:
       display: null
       display_options: null
       field: slug
-      group: null
+      group: meta_content
       hidden: false
       interface: extension-wpslug
       note: Stable natural key from the original filename
@@ -9599,7 +13767,7 @@ fields:
       readonly: false
       required: true
       searchable: true
-      sort: 2
+      sort: 4
       special: null
       translations: null
       validation: null
@@ -9631,7 +13799,7 @@ fields:
       display: null
       display_options: null
       field: title
-      group: null
+      group: meta_content
       hidden: false
       interface: input
       note: null
@@ -9671,7 +13839,7 @@ fields:
       display: null
       display_options: null
       field: description
-      group: null
+      group: meta_content
       hidden: false
       interface: input-multiline
       note: null
@@ -9679,7 +13847,7 @@ fields:
       readonly: false
       required: true
       searchable: true
-      sort: 4
+      sort: 5
       special: null
       translations: null
       validation: null
@@ -9711,7 +13879,7 @@ fields:
       display: null
       display_options: null
       field: date
-      group: null
+      group: meta_content
       hidden: false
       interface: datetime
       note: null
@@ -9719,12 +13887,12 @@ fields:
       readonly: false
       required: true
       searchable: true
-      sort: 5
+      sort: 2
       special: null
       translations: null
       validation: null
       validation_message: null
-      width: full
+      width: half
     schema:
       name: date
       table: visuels
@@ -9751,9 +13919,9 @@ fields:
       display: labels
       display_options: null
       field: status
-      group: null
+      group: meta_content
       hidden: false
-      interface: radio-cards-interface
+      interface: select-dropdown
       note: null
       options:
         choices:
@@ -9766,7 +13934,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 6
+      sort: 1
       special: null
       translations: null
       validation: null
@@ -9798,7 +13966,7 @@ fields:
       display: null
       display_options: null
       field: image
-      group: null
+      group: meta_content
       hidden: true
       interface: input
       note: Legacy value, superseded by "image_file"
@@ -9806,7 +13974,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 7
+      sort: 6
       special: null
       translations: null
       validation: null
@@ -9838,7 +14006,7 @@ fields:
       display: null
       display_options: null
       field: image_alt
-      group: null
+      group: meta_content
       hidden: false
       interface: input
       note: null
@@ -9878,7 +14046,7 @@ fields:
       display: null
       display_options: null
       field: items
-      group: null
+      group: meta_content
       hidden: false
       interface: inline-repeater-interface
       note: Photo set items
@@ -9930,7 +14098,7 @@ fields:
       display: null
       display_options: null
       field: related_link_title
-      group: null
+      group: meta_content
       hidden: false
       interface: input
       note: null
@@ -9938,7 +14106,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 10
+      sort: 11
       special: null
       translations: null
       validation: null
@@ -9950,166 +14118,6 @@ fields:
       data_type: character varying
       default_value: null
       max_length: 255
-      numeric_precision: null
-      numeric_scale: null
-      is_nullable: true
-      is_unique: false
-      is_indexed: false
-      is_primary_key: false
-      is_generated: false
-      generation_expression: null
-      has_auto_increment: false
-      foreign_key_table: null
-      foreign_key_column: null
-  - collection: visuels
-    field: seo_title
-    type: string
-    meta:
-      collection: visuels
-      conditions: null
-      display: null
-      display_options: null
-      field: seo_title
-      group: null
-      hidden: true
-      interface: input
-      note: null
-      options: null
-      readonly: false
-      required: false
-      searchable: true
-      sort: 1
-      special: null
-      translations: null
-      validation: null
-      validation_message: null
-      width: full
-    schema:
-      name: seo_title
-      table: visuels
-      data_type: character varying
-      default_value: null
-      max_length: 255
-      numeric_precision: null
-      numeric_scale: null
-      is_nullable: true
-      is_unique: false
-      is_indexed: false
-      is_primary_key: false
-      is_generated: false
-      generation_expression: null
-      has_auto_increment: false
-      foreign_key_table: null
-      foreign_key_column: null
-  - collection: visuels
-    field: seo_description
-    type: text
-    meta:
-      collection: visuels
-      conditions: null
-      display: null
-      display_options: null
-      field: seo_description
-      group: null
-      hidden: true
-      interface: input-multiline
-      note: null
-      options: null
-      readonly: false
-      required: false
-      searchable: true
-      sort: 2
-      special: null
-      translations: null
-      validation: null
-      validation_message: null
-      width: full
-    schema:
-      name: seo_description
-      table: visuels
-      data_type: text
-      default_value: null
-      max_length: null
-      numeric_precision: null
-      numeric_scale: null
-      is_nullable: true
-      is_unique: false
-      is_indexed: false
-      is_primary_key: false
-      is_generated: false
-      generation_expression: null
-      has_auto_increment: false
-      foreign_key_table: null
-      foreign_key_column: null
-  - collection: visuels
-    field: seo_og_image
-    type: string
-    meta:
-      collection: visuels
-      conditions: null
-      display: null
-      display_options: null
-      field: seo_og_image
-      group: null
-      hidden: true
-      interface: input
-      note: Legacy value, superseded by "seo_og_image_file"
-      options: null
-      readonly: false
-      required: false
-      searchable: true
-      sort: 3
-      special: null
-      translations: null
-      validation: null
-      validation_message: null
-      width: full
-    schema:
-      name: seo_og_image
-      table: visuels
-      data_type: character varying
-      default_value: null
-      max_length: 255
-      numeric_precision: null
-      numeric_scale: null
-      is_nullable: true
-      is_unique: false
-      is_indexed: false
-      is_primary_key: false
-      is_generated: false
-      generation_expression: null
-      has_auto_increment: false
-      foreign_key_table: null
-      foreign_key_column: null
-  - collection: visuels
-    field: seo_noindex
-    type: boolean
-    meta:
-      collection: visuels
-      conditions: null
-      display: null
-      display_options: null
-      field: seo_noindex
-      group: null
-      hidden: true
-      interface: boolean
-      note: null
-      options: null
-      readonly: false
-      required: false
-      searchable: true
-      sort: 4
-      special: null
-      translations: null
-      validation: null
-      validation_message: null
-      width: full
-    schema:
-      name: seo_noindex
-      table: visuels
-      data_type: boolean
-      default_value: false
-      max_length: null
       numeric_precision: null
       numeric_scale: null
       is_nullable: true
@@ -10139,7 +14147,7 @@ fields:
       readonly: true
       required: false
       searchable: true
-      sort: 12
+      sort: 3
       special:
         - user-created
       translations: null
@@ -10180,7 +14188,7 @@ fields:
       readonly: true
       required: false
       searchable: true
-      sort: 13
+      sort: 4
       special:
         - date-created
       translations: null
@@ -10213,7 +14221,7 @@ fields:
       display: null
       display_options: null
       field: related_link
-      group: null
+      group: meta_content
       hidden: false
       interface: select-dropdown-m2o
       note: null
@@ -10221,7 +14229,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 14
+      sort: 10
       special:
         - m2o
       translations: null
@@ -10251,10 +14259,10 @@ fields:
     meta:
       collection: visuels
       conditions: null
-      display: null
+      display: image
       display_options: null
       field: image_file
-      group: null
+      group: meta_content
       hidden: false
       interface: file-image
       note: Replaces legacy text field "image"
@@ -10262,7 +14270,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 15
+      sort: 7
       special:
         - file
       translations: null
@@ -10271,47 +14279,6 @@ fields:
       width: full
     schema:
       name: image_file
-      table: visuels
-      data_type: uuid
-      default_value: null
-      max_length: null
-      numeric_precision: null
-      numeric_scale: null
-      is_nullable: true
-      is_unique: false
-      is_indexed: false
-      is_primary_key: false
-      is_generated: false
-      generation_expression: null
-      has_auto_increment: false
-      foreign_key_table: directus_files
-      foreign_key_column: id
-  - collection: visuels
-    field: seo_og_image_file
-    type: uuid
-    meta:
-      collection: visuels
-      conditions: null
-      display: null
-      display_options: null
-      field: seo_og_image_file
-      group: null
-      hidden: false
-      interface: file-image
-      note: Replaces legacy text field "seo_og_image"
-      options: null
-      readonly: false
-      required: false
-      searchable: true
-      sort: 16
-      special:
-        - file
-      translations: null
-      validation: null
-      validation_message: null
-      width: full
-    schema:
-      name: seo_og_image_file
       table: visuels
       data_type: uuid
       default_value: null
@@ -10344,12 +14311,12 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 17
+      sort: 2
       special: null
       translations: null
       validation: null
       validation_message: null
-      width: full
+      width: half
     schema:
       name: sort
       table: visuels
@@ -10385,7 +14352,7 @@ fields:
       readonly: true
       required: false
       searchable: true
-      sort: 18
+      sort: 5
       special:
         - user-updated
       translations: null
@@ -10426,7 +14393,7 @@ fields:
       readonly: true
       required: false
       searchable: true
-      sort: 19
+      sort: 6
       special:
         - date-updated
       translations: null
@@ -10459,7 +14426,7 @@ fields:
       display: seo-display
       display_options: null
       field: seo
-      group: null
+      group: meta_seo
       hidden: false
       interface: seo-interface
       note: >-
@@ -10472,7 +14439,7 @@ fields:
       readonly: false
       required: false
       searchable: true
-      sort: 20
+      sort: 1
       special:
         - cast-json
       translations: null
@@ -10484,6 +14451,294 @@ fields:
       table: visuels
       data_type: json
       default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: visuels
+    field: meta_tabs
+    type: alias
+    meta:
+      collection: visuels
+      conditions: null
+      display: null
+      display_options: null
+      field: meta_tabs
+      group: null
+      hidden: false
+      interface: group-tabs
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 7
+      special:
+        - alias
+        - no-data
+        - group
+      translations:
+        - language: en-US
+          translation: Tabs
+      validation: null
+      validation_message: null
+      width: full
+  - collection: visuels
+    field: meta_content
+    type: alias
+    meta:
+      collection: visuels
+      conditions: null
+      display: null
+      display_options: null
+      field: meta_content
+      group: meta_tabs
+      hidden: false
+      interface: group-raw
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 1
+      special:
+        - alias
+        - no-data
+        - group
+      translations:
+        - language: en-US
+          translation: Content
+      validation: null
+      validation_message: null
+      width: full
+  - collection: visuels
+    field: meta_seo
+    type: alias
+    meta:
+      collection: visuels
+      conditions: null
+      display: null
+      display_options: null
+      field: meta_seo
+      group: meta_tabs
+      hidden: false
+      interface: group-raw
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 2
+      special:
+        - alias
+        - no-data
+        - group
+      translations:
+        - language: en-US
+          translation: SEO
+      validation: null
+      validation_message: null
+      width: full
+  - collection: visuels
+    field: seo_title
+    type: string
+    meta:
+      collection: visuels
+      conditions: null
+      display: null
+      display_options: null
+      field: seo_title
+      group: seo
+      hidden: false
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 1
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: seo_title
+      table: visuels
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: visuels
+    field: seo_description
+    type: text
+    meta:
+      collection: visuels
+      conditions: null
+      display: null
+      display_options: null
+      field: seo_description
+      group: seo
+      hidden: false
+      interface: input-multiline
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 2
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: seo_description
+      table: visuels
+      data_type: text
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: visuels
+    field: seo_og_image
+    type: string
+    meta:
+      collection: visuels
+      conditions: null
+      display: null
+      display_options: null
+      field: seo_og_image
+      group: seo
+      hidden: false
+      interface: input
+      note: CDN URL
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 3
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: seo_og_image
+      table: visuels
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: visuels
+    field: seo_noindex
+    type: boolean
+    meta:
+      collection: visuels
+      conditions: null
+      display: null
+      display_options: null
+      field: seo_noindex
+      group: seo
+      hidden: false
+      interface: boolean
+      note: null
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 4
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: seo_noindex
+      table: visuels
+      data_type: boolean
+      default_value: false
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: visuels
+    field: date_published
+    type: timestamp
+    meta:
+      collection: visuels
+      conditions: null
+      display: null
+      display_options: null
+      field: date_published
+      group: null
+      hidden: false
+      interface: datetime
+      note: >-
+        When the item goes public on the site, RSS and sitemaps. Filled with the
+        creation time automatically; set a future time to schedule, or set it to
+        now when publishing an older draft. Memos/signals join the next 1 AM
+        newsletter after this time.
+      options: null
+      readonly: false
+      required: false
+      searchable: true
+      sort: 12
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: date_published
+      table: visuels
+      data_type: timestamp with time zone
+      default_value: CURRENT_TIMESTAMP
       max_length: null
       numeric_precision: null
       numeric_scale: null
@@ -10546,6 +14801,48 @@ systemFields:
     schema:
       is_indexed: true
 relations:
+  - collection: carousels
+    field: related_link
+    related_collection: focus
+    meta:
+      junction_field: null
+      many_collection: carousels
+      many_field: related_link
+      one_allowed_collections: null
+      one_collection: focus
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: null
+      sort_field: null
+    schema:
+      table: carousels
+      column: related_link
+      foreign_key_table: focus
+      foreign_key_column: id
+      constraint_name: carousels_related_link_foreign
+      on_update: NO ACTION
+      on_delete: NO ACTION
+  - collection: carousels
+    field: image_file
+    related_collection: directus_files
+    meta:
+      junction_field: null
+      many_collection: carousels
+      many_field: image_file
+      one_allowed_collections: null
+      one_collection: directus_files
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: null
+      sort_field: null
+    schema:
+      table: carousels
+      column: image_file
+      foreign_key_table: directus_files
+      foreign_key_column: id
+      constraint_name: carousels_image_file_foreign
+      on_update: NO ACTION
+      on_delete: NO ACTION
   - collection: chronologie
     field: image_file
     related_collection: directus_files
@@ -10586,6 +14883,48 @@ relations:
       foreign_key_table: directus_files
       foreign_key_column: id
       constraint_name: chronologie_seo_og_image_file_foreign
+      on_update: NO ACTION
+      on_delete: NO ACTION
+  - collection: chronology_events
+    field: chronologie
+    related_collection: chronologie
+    meta:
+      junction_field: null
+      many_collection: chronology_events
+      many_field: chronologie
+      one_allowed_collections: null
+      one_collection: chronologie
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: null
+      sort_field: null
+    schema:
+      table: chronology_events
+      column: chronologie
+      foreign_key_table: chronologie
+      foreign_key_column: id
+      constraint_name: chronology_events_chronologie_foreign
+      on_update: NO ACTION
+      on_delete: NO ACTION
+  - collection: dossiers
+    field: cover_image
+    related_collection: directus_files
+    meta:
+      junction_field: null
+      many_collection: dossiers
+      many_field: cover_image
+      one_allowed_collections: null
+      one_collection: directus_files
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: null
+      sort_field: null
+    schema:
+      table: dossiers
+      column: cover_image
+      foreign_key_table: directus_files
+      foreign_key_column: id
+      constraint_name: dossiers_cover_image_foreign
       on_update: NO ACTION
       on_delete: NO ACTION
   - collection: focus
@@ -10649,6 +14988,69 @@ relations:
       foreign_key_table: directus_files
       foreign_key_column: id
       constraint_name: focus_author_thumbnail_file_foreign
+      on_update: NO ACTION
+      on_delete: NO ACTION
+  - collection: focus
+    field: carousel
+    related_collection: carousels
+    meta:
+      junction_field: null
+      many_collection: focus
+      many_field: carousel
+      one_allowed_collections: null
+      one_collection: carousels
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: null
+      sort_field: null
+    schema:
+      table: focus
+      column: carousel
+      foreign_key_table: carousels
+      foreign_key_column: id
+      constraint_name: focus_carousel_foreign
+      on_update: NO ACTION
+      on_delete: NO ACTION
+  - collection: focus_dossiers
+    field: focus_id
+    related_collection: focus
+    meta:
+      junction_field: dossier_id
+      many_collection: focus_dossiers
+      many_field: focus_id
+      one_allowed_collections: null
+      one_collection: focus
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: dossiers
+      sort_field: sort
+    schema:
+      table: focus_dossiers
+      column: focus_id
+      foreign_key_table: focus
+      foreign_key_column: id
+      constraint_name: focus_dossiers_focus_id_foreign
+      on_update: NO ACTION
+      on_delete: NO ACTION
+  - collection: focus_dossiers
+    field: dossier_id
+    related_collection: dossiers
+    meta:
+      junction_field: focus_id
+      many_collection: focus_dossiers
+      many_field: dossier_id
+      one_allowed_collections: null
+      one_collection: dossiers
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: focus_items
+      sort_field: null
+    schema:
+      table: focus_dossiers
+      column: dossier_id
+      foreign_key_table: dossiers
+      foreign_key_column: id
+      constraint_name: focus_dossiers_dossier_id_foreign
       on_update: NO ACTION
       on_delete: NO ACTION
   - collection: memo
@@ -10733,6 +15135,48 @@ relations:
       foreign_key_table: directus_files
       foreign_key_column: id
       constraint_name: memos_thumbnail_file_foreign
+      on_update: NO ACTION
+      on_delete: NO ACTION
+  - collection: memos_dossiers
+    field: memo_id
+    related_collection: memos
+    meta:
+      junction_field: dossier_id
+      many_collection: memos_dossiers
+      many_field: memo_id
+      one_allowed_collections: null
+      one_collection: memos
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: dossiers
+      sort_field: sort
+    schema:
+      table: memos_dossiers
+      column: memo_id
+      foreign_key_table: memos
+      foreign_key_column: id
+      constraint_name: memos_dossiers_memo_id_foreign
+      on_update: NO ACTION
+      on_delete: NO ACTION
+  - collection: memos_dossiers
+    field: dossier_id
+    related_collection: dossiers
+    meta:
+      junction_field: memo_id
+      many_collection: memos_dossiers
+      many_field: dossier_id
+      one_allowed_collections: null
+      one_collection: dossiers
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: memo_items
+      sort_field: null
+    schema:
+      table: memos_dossiers
+      column: dossier_id
+      foreign_key_table: dossiers
+      foreign_key_column: id
+      constraint_name: memos_dossiers_dossier_id_foreign
       on_update: NO ACTION
       on_delete: NO ACTION
   - collection: pages
@@ -10840,6 +15284,48 @@ relations:
       constraint_name: signals_thumbnail_file_foreign
       on_update: NO ACTION
       on_delete: NO ACTION
+  - collection: signals_dossiers
+    field: signal_id
+    related_collection: signals
+    meta:
+      junction_field: dossier_id
+      many_collection: signals_dossiers
+      many_field: signal_id
+      one_allowed_collections: null
+      one_collection: signals
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: dossiers
+      sort_field: sort
+    schema:
+      table: signals_dossiers
+      column: signal_id
+      foreign_key_table: signals
+      foreign_key_column: id
+      constraint_name: signals_dossiers_signal_id_foreign
+      on_update: NO ACTION
+      on_delete: NO ACTION
+  - collection: signals_dossiers
+    field: dossier_id
+    related_collection: dossiers
+    meta:
+      junction_field: signal_id
+      many_collection: signals_dossiers
+      many_field: dossier_id
+      one_allowed_collections: null
+      one_collection: dossiers
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: signal_items
+      sort_field: null
+    schema:
+      table: signals_dossiers
+      column: dossier_id
+      foreign_key_table: dossiers
+      foreign_key_column: id
+      constraint_name: signals_dossiers_dossier_id_foreign
+      on_update: NO ACTION
+      on_delete: NO ACTION
   - collection: video
     field: thumbnail_file
     related_collection: directus_files
@@ -10859,27 +15345,6 @@ relations:
       foreign_key_table: directus_files
       foreign_key_column: id
       constraint_name: video_thumbnail_file_foreign
-      on_update: NO ACTION
-      on_delete: NO ACTION
-  - collection: video
-    field: seo_og_image_file
-    related_collection: directus_files
-    meta:
-      junction_field: null
-      many_collection: video
-      many_field: seo_og_image_file
-      one_allowed_collections: null
-      one_collection: directus_files
-      one_collection_field: null
-      one_deselect_action: nullify
-      one_field: null
-      sort_field: null
-    schema:
-      table: video
-      column: seo_og_image_file
-      foreign_key_table: directus_files
-      foreign_key_column: id
-      constraint_name: video_seo_og_image_file_foreign
       on_update: NO ACTION
       on_delete: NO ACTION
   - collection: visuels
@@ -10922,26 +15387,5 @@ relations:
       foreign_key_table: directus_files
       foreign_key_column: id
       constraint_name: visuels_image_file_foreign
-      on_update: NO ACTION
-      on_delete: NO ACTION
-  - collection: visuels
-    field: seo_og_image_file
-    related_collection: directus_files
-    meta:
-      junction_field: null
-      many_collection: visuels
-      many_field: seo_og_image_file
-      one_allowed_collections: null
-      one_collection: directus_files
-      one_collection_field: null
-      one_deselect_action: nullify
-      one_field: null
-      sort_field: null
-    schema:
-      table: visuels
-      column: seo_og_image_file
-      foreign_key_table: directus_files
-      foreign_key_column: id
-      constraint_name: visuels_seo_og_image_file_foreign
       on_update: NO ACTION
       on_delete: NO ACTION

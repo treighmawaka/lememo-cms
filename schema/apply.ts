@@ -16,12 +16,12 @@ import { memoCollection } from './collections/memo'
 import { pagesCollection } from './collections/pages'
 import { signalCollection } from './collections/signal'
 import { videoCollection } from './collections/video'
-import { visuelsCollection } from './collections/visuels'
+import { carouselsCollection } from './collections/carousels'
 import { getClient, login, m2oField, primaryKeyField, type CollectionDef } from './lib'
 
 const collections: CollectionDef[] = [
   videoCollection,
-  visuelsCollection,
+  carouselsCollection,
   memoCollection,
   signalCollection,
   focusCollection,
@@ -29,11 +29,11 @@ const collections: CollectionDef[] = [
   chronologieCollection,
 ]
 
-// Added after all collections exist -- visuels and focus reference each other.
+// Added after all collections exist -- carousels and focus reference each other.
 const relations: { collection: string; field: string; related: string }[] = [
   { collection: 'memo', field: 'featured_video', related: 'video' },
-  { collection: 'focus', field: 'visuel', related: 'visuels' },
-  { collection: 'visuels', field: 'related_link', related: 'focus' },
+  { collection: 'focus', field: 'carousel', related: 'carousels' },
+  { collection: 'carousels', field: 'related_link', related: 'focus' },
 ]
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

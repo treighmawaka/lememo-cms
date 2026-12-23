@@ -25,7 +25,7 @@ import { getClient, login } from './lib'
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyClient = any
 
-const COLLECTIONS = ['video', 'visuels', 'memo', 'signal', 'focus', 'pages', 'chronologie']
+const COLLECTIONS = ['video', 'carousels', 'memo', 'signal', 'focus', 'pages', 'chronologie']
 
 const LEGACY_SEO_FIELDS = ['seo_title', 'seo_description', 'seo_og_image', 'seo_noindex']
 

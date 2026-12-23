@@ -20,12 +20,12 @@ import { getClient, login } from './lib'
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyClient = any
 
-const SLUG_COLLECTIONS = ['video', 'visuels', 'memo', 'signal', 'focus', 'pages', 'chronologie']
+const SLUG_COLLECTIONS = ['video', 'carousels', 'memo', 'signal', 'focus', 'pages', 'chronologie']
 const STATUS_COLLECTIONS = SLUG_COLLECTIONS
 const REPEATER_TARGETS: [string, string][] = [
   ['memo', 'items'],
   ['signal', 'items'],
-  ['visuels', 'items'],
+  ['carousels', 'items'],
   ['chronologie', 'items'],
   ['focus', 'updates'],
 ]
@@ -59,7 +59,7 @@ async function swapInterface(client: AnyClient, collection: string, field: strin
 // [tab field name, tab label, member fields to reassign into it]
 const FOCUS_TABS: [string, string, string[]][] = [
   ['tab_content', 'Content', ['title', 'description', 'teaser', 'date', 'status', 'region', 'category', 'subcategory', 'reading_time', 'body']],
-  ['tab_media_author', 'Media & Author', ['image_file', 'image_alt', 'image_credit', 'video_youtube_id', 'video_title', 'visuel', 'author', 'author_bio', 'author_thumbnail_file', 'author_url']],
+  ['tab_media_author', 'Media & Author', ['image_file', 'image_alt', 'image_credit', 'video_youtube_id', 'video_title', 'carousel', 'author', 'author_bio', 'author_thumbnail_file', 'author_url']],
   ['tab_publishing', 'Publishing', ['updates', 'hide_description', 'hide_author_byline', 'special_publication']],
 ]
 

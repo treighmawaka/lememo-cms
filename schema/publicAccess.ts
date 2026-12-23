@@ -22,7 +22,7 @@ import { getClient, login } from './lib'
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyClient = any
 
-const CONTENT_COLLECTIONS = ['memo', 'signal', 'focus', 'video', 'visuels', 'chronologie', 'pages']
+const CONTENT_COLLECTIONS = ['memo', 'signal', 'focus', 'video', 'carousels', 'chronologie', 'pages']
 
 async function ensureReadPermission(client: AnyClient, policyId: string, collection: string) {
   const existing = await client.request(

@@ -20,7 +20,7 @@ import { getClient, login } from './lib'
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyClient = any
 
-const COLLECTIONS = ['video', 'visuels', 'memo', 'signal', 'focus', 'pages', 'chronologie']
+const COLLECTIONS = ['video', 'carousels', 'memo', 'signal', 'focus', 'pages', 'chronologie']
 
 async function main() {
   const client = getClient()
