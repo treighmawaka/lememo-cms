@@ -30,7 +30,7 @@ import { getClient, login } from './lib'
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyClient = any
 
-const COLLECTIONS = ['memos', 'signals', 'focus', 'video', 'visuels']
+const COLLECTIONS = ['memos', 'signals', 'focus', 'video', 'carousels']
 const DRY_RUN = process.env.DRY_RUN === '1'
 
 export const datePublishedField = {

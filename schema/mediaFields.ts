@@ -7,7 +7,7 @@
  * seo_og_image) are kept as-is but hidden from the edit form once the new
  * <field>_file picker field is backfilled (see backfillMediaFields.ts).
  * Nested repeater images (memo/signal item images, chronologie event images,
- * visuels item images) are deliberately out of scope for this pass.
+ * carousels item images) are deliberately out of scope for this pass.
  *
  * Idempotent: skips fields/relations that already exist, so it's safe to
  * re-run.
@@ -25,13 +25,13 @@ type AnyClient = any
 // [collection, legacy text field, new file field]
 const TARGETS: [string, string, string][] = [
   ['video', 'thumbnail', 'thumbnail_file'],
-  ['visuels', 'image', 'image_file'],
+  ['carousels', 'image', 'image_file'],
   ['signal', 'image', 'image_file'],
   ['focus', 'image', 'image_file'],
   ['focus', 'author_thumbnail', 'author_thumbnail_file'],
   ['chronologie', 'image', 'image_file'],
   ['video', 'seo_og_image', 'seo_og_image_file'],
-  ['visuels', 'seo_og_image', 'seo_og_image_file'],
+  ['carousels', 'seo_og_image', 'seo_og_image_file'],
   ['memo', 'seo_og_image', 'seo_og_image_file'],
   ['signal', 'seo_og_image', 'seo_og_image_file'],
   ['focus', 'seo_og_image', 'seo_og_image_file'],

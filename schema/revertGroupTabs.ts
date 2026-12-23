@@ -24,7 +24,7 @@ const TAB_FIELDS = ['tab_content', 'tab_media_author', 'tab_publishing']
 
 const MEMBER_FIELDS = [
   'title', 'description', 'teaser', 'date', 'status', 'region', 'category', 'subcategory', 'reading_time', 'body',
-  'image_file', 'image_alt', 'image_credit', 'video_youtube_id', 'video_title', 'visuel', 'author', 'author_bio', 'author_thumbnail_file', 'author_url',
+  'image_file', 'image_alt', 'image_credit', 'video_youtube_id', 'video_title', 'carousel', 'author', 'author_bio', 'author_thumbnail_file', 'author_url',
   'updates', 'hide_description', 'hide_author_byline', 'special_publication',
 ]
 
