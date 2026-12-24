@@ -18,3 +18,6 @@ database/data.db
 # misc
 .DS_Store
 *.log
+
+# editorial body backfill backups (backfillEditorialBody.ts)
+/backups
